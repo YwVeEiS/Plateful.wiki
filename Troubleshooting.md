@@ -6,6 +6,7 @@
 | Printers aren't found | Both containers need `network_mode: host`. Docker Desktop on macOS/Windows doesn't support it fully. Enter the printer by IP address. |
 | Bambu printer "unreachable" | Is LAN mode with developer mode on? Is the access code still current? The P1S only accepts a few MQTT connections: Bambu Studio, the phone app or a dev backend can use them up. |
 | Bambu printer doesn't accept jobs | In cloud mode it rejects them; LAN mode is required. |
+| "The printer reports an error" when starting on a Bambu after a cancelled or failed print | The printer stays in FAILED until the next print. Fixed after v0.1.0: Plateful treats a cancelled print as idle and lets a new print start. Update to the latest version. |
 | "Sending to the printer did not work" on an X1C (job error `426 Failure reading network stream`) | Fixed after v0.1.0: Plateful now ends the FTPS upload with a TLS close_notify. Update to the latest version. |
 | Objects from another printer aren't centered | Orca shifts projects made for other beds by half the size difference. Use Edit → Arrange → Center. |
 | "Something went wrong" when slicing on the device | Restart the app. Switching to "On the server" under More always works. |
