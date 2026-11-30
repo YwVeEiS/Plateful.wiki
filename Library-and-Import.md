@@ -1,0 +1,45 @@
+# Library and Import
+
+## Library
+
+The library shows all uploaded models as cards with thumbnails, search and sorting (recently used, added, name, most
+printed). Tapping a model opens the print flow. "Print again" takes the settings from the last print (see
+[[Printing]]).
+
+With "…" you can rename a model (the file extension stays) or delete it. Deleted models stay in the history. While a
+job with the model is queued or printing, it can't be deleted.
+
+## Opening links
+
+In the Print step, the field below the drop zone accepts a link. You can also paste it anywhere (⌘V / Ctrl+V) or drag
+it in. Plateful shows the title, image, author, license and the printable files.
+
+| Site | How |
+|---|---|
+| Printables | no sign-in needed (STL, 3MF, OBJ, ZIP) |
+| MakerWorld | model data without sign-in; downloading the 3MF needs the token of your own Bambu account (More → Accounts). Without a token: "Open on MakerWorld", download in the browser and drop the file |
+| Thingiverse | behind Cloudflare: download in the browser and drop the ZIP |
+| direct link | any internet address ending in .stl, .3mf, .obj or .zip |
+
+ZIP packages: a single model continues directly. If there are several, you get a choice.
+
+Addresses on your home network and on the server itself are blocked for downloads.
+
+## Model search
+
+A search term instead of a link opens "Search models" (Printables, sorted by best match, popular or new). MakerWorld
+and Thingiverse block server requests, so buttons open their search in the browser.
+
+## MakerWorld account
+
+More → Accounts: enter the token of your Bambu account. In the Android app you can sign in directly inside the app
+(not with Google). The token gives access to your whole Bambu account. Plateful never sends it to the browser. It
+expires after a few months.
+
+## From other apps
+
+- **Mac app:** the buttons "Open in Bambu Studio" (MakerWorld), "PrusaSlicer" (Printables) and `orcaslicer://` links
+  open Plateful. Turn this on or off in the menu **Plateful → Slicer Buttons Open Plateful**. The app must be in
+  `/Applications` for this.
+- **Android app:** share links and files (3MF, STL, OBJ, ZIP) from other apps to Plateful.
+- **Web app:** when installed as a PWA, Plateful is a share target for links.

@@ -1,0 +1,18 @@
+# Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| Page doesn't load | Is the `plateful-webapp` container running? Over a domain: does the DNS entry point to the server or reverse proxy? From outside: is the VPN on? |
+| Printers aren't found | Both containers need `network_mode: host`. Docker Desktop on macOS/Windows doesn't support it fully. Enter the printer by IP address. |
+| Bambu printer "unreachable" | Is LAN mode with developer mode on? Is the access code still current? The P1S only accepts a few MQTT connections: Bambu Studio, the phone app or a dev backend can use them up. |
+| Bambu printer doesn't accept jobs | In cloud mode it rejects them; LAN mode is required. |
+| Objects from another printer aren't centered | Orca shifts projects made for other beds by half the size difference. Use Edit → Arrange → Center. |
+| "Something went wrong" when slicing on the device | Restart the app. Switching to "On the server" under More always works. |
+| Empty layer preview | Slice again. |
+| Slicing fails | The log is in `plateful-data/slices/<id>/`. "Profile missing": check the Orca profiles in the image. |
+| New version doesn't show up | Did `docker compose pull` fetch a new image? Recreate the containers with `docker compose up -d`. Open apps reload on their own. |
+| Failure detection test fails | The ML API fetches the image from Plateful itself (port 8321 on the LAN). A reverse proxy with an access list often blocks requests from the Docker network. Check the address and token. |
+| MakerWorld download doesn't work | The token under More → Accounts has expired. Enter a new one. |
+| Own profile prints differently than expected | In the profile editor, choose the printer under "Values for": it shows the base and whether a substitute profile is used (see [[Profiles]]). |
+| Android app can't be updated | The new APK was signed with a different key or has a lower version code. Uninstall first (this deletes the local data) or build with the same keystore and a higher `PLATEFUL_VERSION_CODE`. |
+| Mac app "is damaged" or won't open | The app is not notarized: System Settings → Privacy & Security → Open Anyway, or `xattr -dr com.apple.quarantine /Applications/Plateful.app`. |

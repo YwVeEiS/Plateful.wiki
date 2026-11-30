@@ -1,1 +1,34 @@
-Welcome to the Plateful wiki!
+# Plateful
+
+Plateful is a self-hosted slicer in your browser and a control center for every printer in your home. Slicing runs
+on Snapmaker Orca (OrcaSlicer), either on your own server or on your own device. The same interface shows your
+printers, their cameras and the queue.
+
+- **Runs:** self-hosted on your own network (Docker). Access it from your LAN or over a VPN.
+- **License:** AGPL-3.0
+- **Printers:** Snapmaker U1 (Moonraker), Bambu Lab P1S and X1C (LAN mode with developer mode)
+- **Apps:** web app in the browser, Mac app, Android app. The Android app can slice entirely on the device.
+
+## Using Plateful
+
+| Page | What it covers |
+|---|---|
+| [[Getting Started]] | Opening Plateful, accounts, layout, appearance |
+| [[Printers]] | Adding printers, printer page, camera, controls, timelapses, queue |
+| [[Printing]] | From model to print: printer, colors, settings, plates, preview |
+| [[Editing and Painting]] | Arrange, rotate, scale, center, cut, parts, painting, mixed colors |
+| [[Profiles]] | Your own filament and process profiles, import from Orca and Bambu Studio |
+| [[Library and Import]] | Library, opening links, model search, MakerWorld, sharing |
+| [[Spools and Statistics]] | Spoolman, usage, cost, history |
+| [[Failure Detection and Notifications]] | Spaghetti detection, push, access keys, MCP |
+| [[Apps]] | Mac and Android app, slicing on the device, local mode |
+
+## Running and developing
+
+| Page | What it covers |
+|---|---|
+| [[Installation]] | Docker setup, updates, data and backups, reverse proxy, environment variables |
+| [[Development]] | Repository layout, dev setup, tests, building the apps, internals |
+| [[Troubleshooting]] | Known problems and what helps |
+
+The quick start is in the [README](https://github.com/YwVeEiS/Plateful#readme).
