@@ -5,7 +5,7 @@
 1. **Open a model:** under Print, drop a file (STL, 3MF, OBJ, ZIP), paste a link or type a search term. Or tap a
    model in the [[Library|Library-and-Import]].
 2. **Choose a printer.** The preview shows the bed at the size of this printer (U1 270 × 270 mm, P1S/X1C
-   256 × 256 mm).
+   256 × 256 mm). The front edge of the plate is marked in the accent color with "Front" in front of it.
 3. **Colors:** each filament of the model gets a tool or AMS slot. Tap it to change the choice. There you can also
    choose one of your own [[filament profiles|Profiles]] ("Automatic" uses the profile that matches the spool).
 4. **Settings:** quality (Fast/Normal/Fine), supports (Off/Automatic/Everywhere), brim and strength. If you have your
@@ -14,9 +14,9 @@
 5. **Advanced** (switch): about 30 Orca settings. The fields show what applies without changes. Changed values are
    green and only apply to this print.
 6. **Build plate:** choose the plate type (textured, smooth, effect plate …). Plateful remembers it per printer.
-7. Plateful slices automatically after every change (with a short delay). The summary shows the time, weight, layers
-   and cost.
-8. **Print**, **Queue** or **Upload only**. "More options" has bed leveling, flow calibration and timelapse.
+7. **Slice:** tap "Slice". The summary shows the time, weight, layers and cost. If you change anything afterwards, the
+   result is greyed out and you have to slice again before you can print.
+8. **Print**, **Queue** or **Upload only**. "More options" has bed leveling, flow calibration and timelapse (Bambu and U1 only).
 
 ## 3MF projects
 

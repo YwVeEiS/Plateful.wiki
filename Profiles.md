@@ -1,6 +1,6 @@
 # Profiles
 
-**More → Profiles** holds your own filament and process profiles. Each profile is based on a system profile and only
+**More → Profiles** holds your own filament, process and printer profiles. Each profile is based on a system profile and only
 stores the values that differ from it, the same way Orca and Bambu Studio store their user profiles. All accounts can
 see all profiles and choose them when printing. Only the owner and admins can change or delete them.
 
@@ -11,7 +11,8 @@ see all profiles and choose them when printing. Only the owner and admins can ch
 - a single profile JSON from Orca or Bambu Studio,
 - bundles: `.orca_filament`, `.bbsflmt`, `.bbscfg`, `.orca_printer`, `.zip`.
 
-Printer profiles in bundles are skipped. If you import a profile with the same name again, it is updated instead of
+Printer profiles become models you can give a printer (see [[Printers]]); the address and API key of the slicer's
+printer connection are not kept, and a printer profile that a printer still uses can't be deleted. If you import a profile with the same name again, it is updated instead of
 duplicated.
 
 Where the user profiles are on a Mac:

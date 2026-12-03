@@ -5,18 +5,39 @@
 | Printer | Connection | Requirement |
 |---|---|---|
 | Snapmaker U1 | Moonraker (port 7125) | none |
+| Other Klipper printers | Moonraker (port 7125) | pick the model and nozzle size |
 | Bambu Lab P1S | MQTT (8883) + FTPS (990) | LAN mode with developer mode, serial number and access code |
 | Bambu Lab X1C | like the P1S, camera via RTSPS (322) | additionally "LAN Mode Liveview" turned on at the printer |
 
 In cloud mode a Bambu printer rejects jobs from Plateful. The P1S only accepts a few MQTT connections at a time (see
 [[Troubleshooting]]).
 
-Other Klipper/Moonraker printers and other Bambu LAN printers (P1P, A1) may work but are untested.
+Tested with the Snapmaker U1, Bambu Lab P1S and X1C. Other Klipper printers and other Bambu LAN printers (A1, A1 mini,
+P1P, X1E) work with the same connection but are untested so far; reports are welcome.
+
+## Printer model and nozzle
+
+The model decides which slicer profile Plateful uses. Every printer the slicer has a profile for can be picked, one
+entry per nozzle size: search for brand, model or nozzle ("voron 350 0.6", "ender-3", "a1 mini"). Process and
+filament profiles are matched to it the way Orca does it. Fast/Normal/Fine pick layer heights that suit the nozzle
+(0.6 mm: about 0.42/0.30/0.18 mm).
+
+After a nozzle swap, change the model under the printer's settings (gear icon). If your printer isn't listed, or you
+have tuned its profile, export the printer profile from Orca and import it under [[Profiles]]. It then shows up as a
+model at the top of the list.
+
+## Other Klipper printers
+
+Plateful uploads the G-code into the folder `plateful` and starts it with Moonraker's normal print start, so your
+`PRINT_START` macro runs as usual. Each extruder becomes one tool, and filament n goes to extruder n. Live view,
+temperatures, camera (from Moonraker's webcam list), jog controls, console, macros and timelapses work like on the U1.
+Tool mapping, RFID filament and the bed leveling and timelapse switches when printing are U1 features.
 
 ## Adding a printer
 
 Admins only: Printers → Add printer. Plateful searches the network (SSDP and a network scan). If a printer is not
-found, use "Enter manually" with its IP address.
+found, use "Enter manually" with its IP address. If Plateful can't tell the model (any Klipper printer other than
+the U1), it asks for it first.
 
 For Bambu printers, enter:
 
