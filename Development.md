@@ -9,6 +9,7 @@
 | `webapp/` | nginx config and Dockerfile for the web app container |
 | `apps/tauri/` | Desktop app (Tauri 2), local mode, slicing on the device |
 | `apps/android/` | Android app (Java without Gradle) with Orca and Python |
+| `apps/ios/` | iPhone/iPad app (Swift shell around a WKWebView, server mode) |
 | `mcp/` | MCP server |
 | `.github/workflows/` | Docker images for GitHub Container Registry |
 
@@ -60,6 +61,10 @@ One test checks that `de.js` and `en.js` have the same keys and placeholders.
   `build/Plateful.apk` and installs it via adb (for example over Wireless Debugging). The runtime (Orca, Python) is in
   `apps/android/build/runtime` and is only rebuilt when needed. Back up the signing key `~/.android/plateful.keystore`;
   otherwise updates only install after uninstalling. Raise `PLATEFUL_VERSION_CODE` for every release.
+- **iPhone/iPad:** `PLATEFUL_APP_ID=io.github.yourname.plateful apps/ios/build.sh --sim` builds with `xcodebuild`
+  (Xcode 16 or newer) and starts the app in the simulator. For a device: sign in with your Apple ID in Xcode
+  (Settings → Accounts) and run `PLATEFUL_TEAM=<team ID> … apps/ios/build.sh --device`. Details in
+  `apps/ios/README.md`.
 - **Icons:** `cd apps/tauri && npm run icons` creates all sizes from `docs/icon-full-1024.png`. The macOS icon comes
   from `docs/icon-mac-1024.png`.
 

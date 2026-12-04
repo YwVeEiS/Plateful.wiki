@@ -7,7 +7,7 @@ printers, their cameras and the queue.
 - **Runs:** self-hosted on your own network (Docker). Access it from your LAN or over a VPN.
 - **License:** AGPL-3.0
 - **Printers:** Snapmaker U1 (Moonraker), Bambu Lab P1S and X1C (LAN mode with developer mode)
-- **Apps:** web app in the browser, Mac app, Android app. The Android app can slice entirely on the device.
+- **Apps:** web app in the browser, Mac app, Android app, iPhone/iPad app (preview). The Android app can slice entirely on the device.
 
 ## Using Plateful
 
@@ -21,7 +21,7 @@ printers, their cameras and the queue.
 | [[Library and Import]] | Library, opening links, model search, MakerWorld, sharing |
 | [[Spools and Statistics]] | Spoolman, usage, cost, history |
 | [[Failure Detection and Notifications]] | Spaghetti detection, push, access keys, MCP |
-| [[Apps]] | Mac and Android app, slicing on the device, local mode |
+| [[Apps]] | Mac, Android and iPhone/iPad app, slicing on the device, local mode |
 
 ## Running and developing
 

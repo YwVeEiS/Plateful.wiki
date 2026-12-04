@@ -18,6 +18,16 @@ itself, with no server and no internet connection. Orca and Python are Linux pro
 starts them through glibc's loader and works around Android's seccomp filter. On a recent tablet, a project with
 3 plates and 300 layers slices in about 4 seconds. Details: `apps/android/README.md` in the repository.
 
+## iPhone and iPad app (preview)
+
+- iOS/iPadOS 16.4 or newer. For now it needs a Plateful server: the start page asks for the server address, local
+  mode is planned.
+- **Slicer buttons** from MakerWorld and Printables open Plateful, and 3MF/STL/OBJ/ZIP files opened with Plateful are
+  uploaded to the library.
+- **Change server:** in the web app under About Plateful, or swipe back to the start page.
+- There is no App Store or TestFlight version: build it yourself with Xcode (see [[Development]]). With a free Apple ID
+  the app runs for 7 days and then has to be installed again; with the Apple Developer Program it runs for a year.
+
 ## Mac app
 
 - On first start: enter the server address or choose "Local on this computer".
