@@ -11,7 +11,8 @@
    - **Color:** each filament of the model gets a tool or AMS slot. Tap it to change the choice. There you can also
      choose one of your own [[filament profiles|Profiles]] ("Automatic" uses the profile that matches the spool).
    - **Build plate:** the plate type (textured, smooth, effect plate …). Plateful remembers it per printer.
-3. **Settings:** quality (Fast/Normal/Fine) and supports (Off/Automatic/Everywhere). Supports are off by default.
+3. **Settings:** quality (Fast/Normal/Fine) and supports (Off/Automatic/Everywhere). Plateful suggests supports and
+   brim from the model (see [Smart settings](#smart-settings)) and explains its choice under Supports.
 4. **More settings** (folded, shows a short summary): brim, strength, process profile (if you have your own or want
    one of Orca's), mixed colors, print options (bed leveling, flow calibration and timelapse, Bambu and U1 only) and
    **Advanced** with about 30 Orca settings. The advanced fields show what applies without changes. Changed values are
@@ -28,6 +29,23 @@
    - Plateful doesn't start on its own if a spool may run out, the nozzle is too soft for the filament or the
      printer can't start. The bar shows the reason, and a notification goes out
      ([[Notifications|Failure-Detection-and-Notifications]]). Then check and tap "Print" yourself.
+
+## Smart settings
+
+Plateful looks at the model in the browser and suggests the settings a beginner would otherwise have to guess.
+
+- **Supports:** bottoms that have nothing below them and are steeper than 55° from vertical count as overhangs.
+  Short bridges (up to 20 mm) and small ledges (up to 2.5 mm, at most 3 mm high) print without supports. Plateful
+  then suggests Off, Automatic (supports from the bed) or Everywhere (when overhangs sit above other parts of the
+  model). The overhangs are marked red in the 3D view.
+- **Brim:** suggested when the model stands on a small area for its height, and always for ABS, ASA, PC and nylon.
+- If you pick supports or brim yourself, Plateful keeps your choice for this model. "Use the suggestion" goes back.
+  Quality and strength are remembered between models, supports and brim are not.
+- **Best orientation (STL/OBJ):** if the model has clearly fewer overhangs on another face, Plateful lies it down that
+  way and shows it in the 3D view. "As in the file" undoes it. 3MF projects stay as they are.
+- STL and OBJ files are sliced exactly as the 3D view shows them. Orca doesn't turn them on its own.
+- Limits: bridges are only found along the X and Y axes, so a diagonal bridge can count as an overhang. There is no
+  suggestion for infill or strength yet.
 
 ## 3MF projects
 
