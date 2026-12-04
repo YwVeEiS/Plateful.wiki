@@ -4,19 +4,30 @@
 
 1. **Open a model:** under Print, drop a file (STL, 3MF, OBJ, ZIP), paste a link or type a search term. Or tap a
    model in the [[Library|Library-and-Import]].
-2. **Choose a printer.** The preview shows the bed at the size of this printer (U1 270 × 270 mm, P1S/X1C
-   256 × 256 mm). The front edge of the plate is marked in the accent color with "Front" in front of it.
-3. **Colors:** each filament of the model gets a tool or AMS slot. Tap it to change the choice. There you can also
-   choose one of your own [[filament profiles|Profiles]] ("Automatic" uses the profile that matches the spool).
-4. **Settings:** quality (Fast/Normal/Fine), supports (Off/Automatic/Everywhere), brim and strength. If you have your
-   own process profiles, "Process profile" appears above them. When a profile is selected, the quality choice is
-   hidden.
-5. **Advanced** (switch): about 30 Orca settings. The fields show what applies without changes. Changed values are
-   green and only apply to this print.
-6. **Build plate:** choose the plate type (textured, smooth, effect plate …). Plateful remembers it per printer.
-7. **Slice:** tap "Slice". The summary shows the time, weight, layers and cost. If you change anything afterwards, the
-   result is greyed out and you have to slice again before you can print.
-8. **Print**, **Queue** or **Upload only**. "More options" has bed leveling, flow calibration and timelapse (Bambu and U1 only).
+2. **Print job:** one card with three rows.
+   - **Printer:** tap it to pick another one. The preview shows the bed at the size of this printer (U1
+     270 × 270 mm, P1S/X1C 256 × 256 mm). The front edge of the plate is marked in the accent color with "Front" in
+     front of it.
+   - **Color:** each filament of the model gets a tool or AMS slot. Tap it to change the choice. There you can also
+     choose one of your own [[filament profiles|Profiles]] ("Automatic" uses the profile that matches the spool).
+   - **Build plate:** the plate type (textured, smooth, effect plate …). Plateful remembers it per printer.
+3. **Settings:** quality (Fast/Normal/Fine) and supports (Off/Automatic/Everywhere). Supports are off by default.
+4. **More settings** (folded, shows a short summary): brim, strength, process profile (if you have your own or want
+   one of Orca's), mixed colors, print options (bed leveling, flow calibration and timelapse, Bambu and U1 only) and
+   **Advanced** with about 30 Orca settings. The advanced fields show what applies without changes. Changed values are
+   green and only apply to this print. When a process profile is selected, the quality choice is hidden.
+5. **Print or preview** with the bar at the bottom:
+   - **Print** slices and starts the print right away. The server starts it after slicing, so you can leave the page
+     or lock the phone. When the app slices on the device, keep it open until slicing is done. While slicing,
+     "Cancel" stops it.
+   - **Preview** slices first and shows the layers, with time, weight, layers and cost. After that, "Print" sends
+     without slicing again. If you change anything, "Print" slices again.
+   - **⋯** has **Queue** (waits in the printer's queue until you start it) and **Upload only** (start it at the
+     printer). When the printer is busy, the main button is "Queue".
+   - If the printer still holds the last print, Plateful asks whether the plate is clear before slicing.
+   - Plateful doesn't start on its own if a spool may run out, the nozzle is too soft for the filament or the
+     printer can't start. The bar shows the reason, and a notification goes out
+     ([[Notifications|Failure-Detection-and-Notifications]]). Then check and tap "Print" yourself.
 
 ## 3MF projects
 
@@ -34,7 +45,7 @@ sliced in one run. "Print" starts the plate that is shown, and the others go int
 
 ## Layer preview
 
-After slicing, "Model | Layers" switches to the layer view. The slider (or −/+ and the arrow keys) shows the print
+"Preview" opens the layer view, and "Model | Layers" switches between the model and the layers. The slider (or −/+ and the arrow keys) shows the print
 up to the selected layer. It is colored by feature (outer wall, infill, supports …) or by filament.
 
 ## Print again

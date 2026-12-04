@@ -19,8 +19,8 @@ most, under a random address.
 
 ## Notifications
 
-More → Notifications turns on push notifications per device: print finished, problem, and pauses that didn't come
-from Plateful. On iPhone and iPad they only work from the web app on the home screen, and only over HTTPS. The Mac app
+More → Notifications turns on push notifications per device: print finished, problem (also when "Print" didn't
+start on its own after slicing), and pauses that didn't come from Plateful. On iPhone and iPad they only work from the web app on the home screen, and only over HTTPS. The Mac app
 and the Android app can't receive web push notifications.
 
 ## Access keys
