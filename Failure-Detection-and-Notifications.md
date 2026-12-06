@@ -21,7 +21,12 @@ most, under a random address.
 
 More → Notifications turns on push notifications per device: print finished, problem (also when "Print" didn't
 start on its own after slicing), and pauses that didn't come from Plateful. On iPhone and iPad they only work from the web app on the home screen, and only over HTTPS. The Mac app
-and the Android app can't receive web push notifications.
+can't receive web push notifications.
+
+**Android app** (since v0.1.3-10): it asks the server for these messages itself, no setting needed. While a printer
+is busy, a quiet notification shows the progress and the app checks every 10 seconds, also when it's closed; the app
+starts this when it's open and sees a running print. Otherwise it checks about every 15 minutes, so a print started
+from another device with the app closed is reported late. Allow notifications when the app asks.
 
 ## Access keys
 

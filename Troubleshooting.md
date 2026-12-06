@@ -22,6 +22,7 @@
 | "Settings from the file" prints with the wrong material (e.g. PETG temperatures for PLA) | Up to v0.1.3-5 the file's filament profiles were kept even when another material was chosen. Fixed in v0.1.3-6: slice again. |
 | A job shows as done right after starting (Bambu) | Up to v0.1.3-7 Plateful took the printer's FINISH from the previous print for the new job. Fixed in v0.1.3-8. |
 | No "Objects" button while printing | Only shown with two or more objects. Klipper needs "label objects" in the profile; for Bambu the print has to come from Plateful (the outlines come from its slice). |
+| Android app shows no notifications | Allow notifications for Plateful (Android settings → Apps → Plateful). Open the app once while printing: only then the fast check starts; otherwise it checks only every 15 minutes. Needs v0.1.3-10 on the server and in the app. |
 | New version doesn't show up | Did `docker compose pull` fetch a new image? Recreate the containers with `docker compose up -d`. Open apps reload on their own. |
 | Failure detection test fails | The ML API fetches the image from Plateful itself (port 8321 on the LAN). A reverse proxy with an access list often blocks requests from the Docker network. Check the address and token. |
 | MakerWorld download doesn't work | The token under More → Accounts has expired. Enter a new one. |
