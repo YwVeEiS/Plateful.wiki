@@ -13,6 +13,7 @@
 | Empty layer preview | Slice again. |
 | Slicing fails | The log is in `plateful-data/slices/<id>/`. "Profile missing": check the Orca profiles in the image. |
 | "Preparing didn't work" for one plate of a project, `Exit -11` in the slice log | Orca crashed on another plate of the project (seen with Bambu Studio 2.4 projects). Since v0.1.2-7 Plateful then slices the wanted plate alone, so the other plates still work. A plate that crashes on its own can't be sliced with this Orca version; open the project in Orca or Bambu Studio and fix that plate there. |
+| A Bambu Studio project takes many times longer and needs far more filament than in Bambu Studio, with a prime tower although the plate has one colour | Up to v0.1.2-8 Plateful printed supports set to "default" in filament 1, which meant a filament change and a purge on every layer. Fixed in v0.1.2-9: slice the plate again. |
 | New version doesn't show up | Did `docker compose pull` fetch a new image? Recreate the containers with `docker compose up -d`. Open apps reload on their own. |
 | Failure detection test fails | The ML API fetches the image from Plateful itself (port 8321 on the LAN). A reverse proxy with an access list often blocks requests from the Docker network. Check the address and token. |
 | MakerWorld download doesn't work | The token under More → Accounts has expired. Enter a new one. |
