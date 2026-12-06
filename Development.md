@@ -65,8 +65,11 @@ One test checks that `de.js` and `en.js` have the same keys and placeholders.
   (Xcode 16 or newer) and starts the app in the simulator. For a device: sign in with your Apple ID in Xcode
   (Settings → Accounts) and run `PLATEFUL_TEAM=<team ID> … apps/ios/build.sh --device`. Details in
   `apps/ios/README.md`.
-- **Icons:** `cd apps/tauri && npm run icons` creates all sizes from `docs/icon-full-1024.png`. The macOS icon comes
-  from `docs/icon-mac-1024.png`.
+- **Icons:** The motif (a nozzle laying down the top layer) is drawn in `frontend/public/icon.svg`; `docs/icon-mac.svg`
+  is the macOS version with margin and shadow. `cd apps/tauri && npm run icons` creates all sizes from
+  `docs/icon-full-1024.png`; the macOS `.icns` comes from `docs/icon-mac-1024.png`. The web app's PNGs (including the
+  maskable one with the motif scaled into the safe zone) are in `frontend/public`. The Android app has an adaptive icon
+  as vectors in `apps/android/res` (foreground, background, monochrome); keep its motif inside the 66 dp safe zone.
 
 ## Releases
 

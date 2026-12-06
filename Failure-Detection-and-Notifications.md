@@ -26,7 +26,7 @@ can't receive web push notifications.
 **Android app** (since v0.1.3-10): it asks the server for these messages itself, no setting needed. While a printer
 is busy, a quiet notification shows the progress and the app checks every 10 seconds, also when it's closed; the app
 starts this when it's open and sees a running print. Otherwise it checks about every 15 minutes, so a print started
-from another device with the app closed is reported late. Allow notifications when the app asks.
+from another device with the app closed is reported late. Allow notifications when the app asks. More → Notifications shows "through the app" there and links to Android's notification settings for Plateful.
 
 ## Access keys
 
