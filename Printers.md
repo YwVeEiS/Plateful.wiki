@@ -95,3 +95,13 @@ someone confirms "Yes, plate is clear".
 
 "Queue" in the print flow adds a job to the printer's queue. It starts once the printer is free and the plate has
 been confirmed as clear. The server deletes old slice results after 48 hours, unless a queued job still needs them.
+
+## Skipping objects
+
+With two or more objects on a plate, the printer card shows **Objects** while printing (Bambu and Klipper). It shows
+the plate from above: tap the objects to leave out and confirm. The rest keeps printing; this can't be undone. Skipped
+objects are dashed, the one printing right now has a thicker outline.
+
+A job waiting in the queue has the same button: the choice is saved and sent to the printer once it starts the job.
+At least one object has to stay; to leave out everything, cancel the print. Klipper needs "label objects" in the
+slicer profile (the U1 profile has it), Bambu printers need firmware with object skipping.
