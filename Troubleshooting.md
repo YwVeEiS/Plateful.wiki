@@ -17,6 +17,7 @@
 | A Bambu printer (seen on the X1C) warns that the file was sliced for another printer and waits for a confirmation | Up to v0.1.2-14 the print file named no printer model (for plates other than the first). Fixed in v0.1.2-15: slice again; files sliced before still show the warning. |
 | A Bambu printer starts another plate than the one chosen | v0.1.2-7 to v0.1.2-18 put the G-code of every plate into the print file. Fixed in v0.1.2-19: slice again. |
 | An X1 pauses right at the start: the nozzle setting doesn't match the slicing file (0500803C) | Up to v0.1.2-20 the print file didn't describe the nozzle. Fixed in v0.1.2-21: slice again. If it still shows, check the nozzle type and diameter set on the printer. |
+| Printer shows only "Paused" | Since v0.1.3-3 the printer card shows why: the printer's message (Klipper) or the Bambu error code, for some codes with a text. Other codes: look them up on the printer's display. |
 | New version doesn't show up | Did `docker compose pull` fetch a new image? Recreate the containers with `docker compose up -d`. Open apps reload on their own. |
 | Failure detection test fails | The ML API fetches the image from Plateful itself (port 8321 on the LAN). A reverse proxy with an access list often blocks requests from the Docker network. Check the address and token. |
 | MakerWorld download doesn't work | The token under More → Accounts has expired. Enter a new one. |
