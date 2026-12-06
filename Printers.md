@@ -57,7 +57,8 @@ Tapping a printer card opens the printer page:
 - Light, temperatures (nozzles, bed, chamber), speed (Silent/Normal/Sport/Ludicrous, only while printing), fans, and
   filament load/unload (only when idle).
 - **Expert:** console and macros (Klipper). Bambu printers don't answer G-code, so there the console only sends it.
-- **Filament per slot:** tap a slot to set its material, color and filament profile, see
+- **Filament per slot:** tap a spool circle on the printer card (the one with the pencil) to set its material, color
+  and filament profile, see
   [Filament the printer doesn't recognise](#filament-the-printer-doesnt-recognise).
 - **Spool:** assign spools without a chip to a slot, see [[Spools and Statistics]].
 - **Failure detection** per printer, see [[Failure Detection and Notifications]].
@@ -66,12 +67,15 @@ Tapping a printer card opens the printer page:
 
 ## Filament the printer doesn't recognise
 
-A spool without a chip that was never set on the printer shows up as "Set filament". Tap the slot on the printer page
-and pick:
+A spool without a chip that was never set on the printer shows a "?" under its circle. Tap the circle on the printer
+card (printer list or printer page) and pick:
 
 - **Material** (PLA, PETG, ABS, ASA, TPU, PC, PA, CF blends …) and **color**.
-- **Filament profile:** "Automatic" picks a profile for the material and the printer. An Orca profile or one of your
-  own [[Profiles]] is used whenever this slot prints, unless you pick another one for a color when preparing a print.
+- **Filament profile:** Generic PLA and Generic PETG are at the top, and a slot without a profile starts with
+  Generic PLA (Generic PETG for PETG). Printers without a plain generic profile, like the Snapmaker U1, get the
+  closest one ("Generic PLA High Speed", "Generic PETG HF"). Below them are "Automatic", your own [[Profiles]] and
+  Orca's profiles for the material, in alphabetical order. Picking a profile also sets its material. The profile is
+  used whenever this slot prints, unless you pick another one for a color when preparing a print.
 - **Also save on the printer** (on by default): Bambu printers get the filament like from Bambu Studio, so the printer
   screen and Bambu's apps show it too. The Snapmaker U1 takes it if it runs the extended firmware (with
   `filament_detect/set`). Otherwise, and on other Klipper printers, Plateful keeps it for itself and says so.
