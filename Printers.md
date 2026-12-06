@@ -57,10 +57,30 @@ Tapping a printer card opens the printer page:
 - Light, temperatures (nozzles, bed, chamber), speed (Silent/Normal/Sport/Ludicrous, only while printing), fans, and
   filament load/unload (only when idle).
 - **Expert:** console and macros (Klipper). Bambu printers don't answer G-code, so there the console only sends it.
+- **Filament per slot:** tap a slot to set its material, color and filament profile, see
+  [Filament the printer doesn't recognise](#filament-the-printer-doesnt-recognise).
 - **Spool:** assign spools without a chip to a slot, see [[Spools and Statistics]].
 - **Failure detection** per printer, see [[Failure Detection and Notifications]].
 - **Timelapses:** watch, download and delete the videos on the printer. The server only downloads a video when you
   watch it; Bambu AVI files are converted to MP4. Cached videos are removed after 14 days without being watched.
+
+## Filament the printer doesn't recognise
+
+A spool without a chip that was never set on the printer shows up as "Set filament". Tap the slot on the printer page
+and pick:
+
+- **Material** (PLA, PETG, ABS, ASA, TPU, PC, PA, CF blends …) and **color**.
+- **Filament profile:** "Automatic" picks a profile for the material and the printer. An Orca profile or one of your
+  own [[Profiles]] is used whenever this slot prints, unless you pick another one for a color when preparing a print.
+- **Also save on the printer** (on by default): Bambu printers get the filament like from Bambu Studio, so the printer
+  screen and Bambu's apps show it too. The Snapmaker U1 takes it if it runs the extended firmware (with
+  `filament_detect/set`). Otherwise, and on other Klipper printers, Plateful keeps it for itself and says so.
+
+The setting applies until the printer reports another spool in that slot: a chip, another material or color, or an
+empty slot. Then the printer's own information applies again. "Reset" goes back to it right away.
+
+On the print page, slots the printer doesn't recognise are listed under "Not recognised" in the spool picker and lead
+to the same settings.
 
 ## Is the plate clear?
 
