@@ -2,17 +2,20 @@
 
 ## Editing
 
-"Edit" above the 3D view shows the whole plate. Tap an object and drag it to move it. Plateful only slices after you
-tap "Done".
+"Edit" above the 3D view shows the whole plate. Tap an object and drag it to move it, or pick it from the list at the
+top of the panel ("All objects" means nothing is selected). Plateful only slices after you tap "Done".
 
-- **Rotate** around X, Y and Z in steps of 15° and 90°. **Lay on face:** then tap the face that should be at the
-  bottom.
+Always in view at the top: **undo** and **redo** (up to 50 steps), **Copy**, **Lay flat** (then tap the face that
+should be at the bottom) and **Delete** for the selected object.
+
+- **Rotate:** turn on the plate, tilt forward/back or tilt sideways, in steps of 15° and 90°. Without a selection it
+  applies to all objects.
 - **Size** in % or as width/depth/height in mm, optionally without keeping the aspect ratio.
-- **Arrange:** position X/Y, copy, arrange (all objects in rows in the middle), **Center** (the object or all objects
-  to the middle of the bed), delete.
-- **Many copies:** "Number of copies" and "Distribute" place the object on the plate as often as it fits (up to 100).
-  The rest go onto more plates, which are printed one after another.
-- **Reset** restores the position from the file. If something sticks out over the plate, "Done" is disabled.
+- **Position:** X/Y of the selected object, **Auto arrange** (all objects in rows in the middle) and **Center** (all
+  objects together to the middle of the bed).
+- **Copies:** "Number of copies" and "Distribute" place the selected object on the plate as often as it fits (up to
+  100). The rest go onto more plates, which are printed one after another.
+- **Reset all** restores the position from the file. If something sticks out over the plate, "Done" is disabled.
 
 In 3MF projects with several plates, only the selected plate is edited.
 
