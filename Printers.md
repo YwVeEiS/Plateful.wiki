@@ -108,7 +108,7 @@ slicer profile (the U1 profile has it), Bambu printers need firmware with object
 
 ## Print again
 
-"Print again" on the printer card (when the printer reports finished) and the ↻ button in the printer's history
+"Print again" on the printer card (when the printer reports finished, or for a day after a print was cancelled at the printer or in the app or failed) and the ↻ button in the printer's history
 print the same thing once more. For each colour of the print you can pick another slot. With the same material in the
 new slot, Plateful sends the old file again without slicing: Bambu printers and the U1 take the new assignment at the
 start. Another material, another Klipper or Prusa printer, or a result older than 7 days: "Slice again" opens the
