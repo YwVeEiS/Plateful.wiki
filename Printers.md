@@ -94,7 +94,7 @@ someone confirms "Yes, plate is clear".
 ## Queue
 
 "Queue" in the print flow adds a job to the printer's queue. It starts once the printer is free and the plate has
-been confirmed as clear. The server deletes old slice results after 48 hours, unless a queued job still needs them.
+been confirmed as clear. The server deletes old slice results after 48 hours, unless a queued job still needs them or the print ended less than 7 days ago (for "Print again").
 
 ## Skipping objects
 
@@ -105,3 +105,11 @@ objects are dashed, the one printing right now has a thicker outline.
 A job waiting in the queue has the same button: the choice is saved and sent to the printer once it starts the job.
 At least one object has to stay; to leave out everything, cancel the print. Klipper needs "label objects" in the
 slicer profile (the U1 profile has it), Bambu printers need firmware with object skipping.
+
+## Print again
+
+"Print again" on the printer card (when the printer reports finished) and the ↻ button in the printer's history
+print the same thing once more. For each colour of the print you can pick another slot. With the same material in the
+new slot, Plateful sends the old file again without slicing: Bambu printers and the U1 take the new assignment at the
+start. Another material, another Klipper or Prusa printer, or a result older than 7 days: "Slice again" opens the
+print setup with the old settings and the new slots. If the printer is busy, the print goes into the queue.
