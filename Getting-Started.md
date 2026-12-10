@@ -12,6 +12,24 @@
 On the very first visit, the setup assistant asks for your language and creates the first account, which becomes the
 admin. It also lets you name your instance and choose an accent color.
 
+## Setting up the first printer
+
+At the end of the setup assistant, "Set up printer" starts a guided walkthrough (later: More → Printer setup, or
+"Start setup" on the empty Printers page). It takes you from an empty Plateful to the first test print:
+
+1. **Search:** finds printers on the network (Bambu via SSDP, Klipper/Moonraker and PrusaLink via mDNS and a
+   network scan). Not found? A help list explains the usual causes, or enter the IP address manually.
+2. **Connect:** for Bambu printers it shows step by step where LAN mode and the access code are on the printer and
+   tells you exactly what went wrong (wrong code, connection refused, printer busy with another client).
+   PrusaLink asks for the password.
+3. **Check:** status, camera and filament slots. Unknown filaments can be set right away.
+4. **Plate:** pick the build plate that is on the printer.
+5. **Test print:** choose a test model (calibration cube, Voron cube or a boat). Plateful slices it first and shows
+   time and grams; it only starts after you confirm the plate is clear. Progress is shown live.
+6. **Done:** turn on notifications, a tip for the apps and a link to failure detection.
+
+"Continue later" keeps your place; the walkthrough resumes at the same step. Admins only.
+
 ## Accounts
 
 - The first account is created by the setup assistant and is an admin.

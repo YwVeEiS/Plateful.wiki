@@ -8,14 +8,31 @@ paused. The first three minutes don't count.
 
 - **Server:** the Obico ML API as a container on port 3333, built from `ml_api/Containerfile.cpu` in the obico-server
   repository (the Docker Hub image is from 2019). Set `ML_API_TOKEN`. The `docker-compose.yml` in the repository has
-  a ready-made service you can uncomment, see [[Installation]].
+  a ready-made service in the profile `detect`: `docker compose --profile detect up -d`, see [[Installation]].
 - **Plateful:** More → Plateful settings → Failure detection: the address (for example `http://192.168.1.10:3333`)
   and the token. "Test" grades a camera image.
 - **Per printer:** printer page → Failure detection: "Just tell me" or "Pause", sensitivity relaxed, normal or
-  strict.
+  strict. A printer added once the ML API is set up starts with detection on, "Pause" and "normal".
 
 The ML API fetches each image from Plateful itself (port 8321 on your LAN). The image is available for 60 seconds at
 most, under a random address.
+
+### When it finds something
+
+Plateful keeps the camera frame of every hit and shows it right away:
+
+- **Notification** with the frame, for example "P1S: paused – looks like spaghetti", and the buttons "Resume (false
+  alarm)" and "Cancel" (or "Pause" when it only warns). Works in Chrome and in the Android app. The picture link is
+  signed and works for 3 days without logging in.
+- **Printer page:** a banner with the frame and the boxes the detection saw: "False alarm – resume", "Pause",
+  "Cancel" (tap twice) and "Real".
+- **False alarm** makes the detection one step more relaxed for the rest of that print. If it is already relaxed, the
+  threshold goes up a bit more with each false alarm.
+- **Recent hits:** printer page → Failure detection → Recent hits, with frame, time and score. You can mark each one
+  as real or false alarm. Hits are kept for 30 days, at most 500 MB.
+
+Admins can try it without a print: More → Notifications → test notification with a picture (sample image and
+buttons).
 
 ## Notifications
 
@@ -26,7 +43,8 @@ can't receive web push notifications.
 **Android app** (since v0.1.3-10): it asks the server for these messages itself, no setting needed. While a printer
 is busy, a quiet notification shows the progress and the app checks every 10 seconds, also when it's closed; the app
 starts this when it's open and sees a running print. Otherwise it checks about every 15 minutes, so a print started
-from another device with the app closed is reported late. Allow notifications when the app asks. More → Notifications shows "through the app" there and links to Android's notification settings for Plateful.
+from another device with the app closed is reported late; while the app is open it checks every 30 seconds.
+Failure detection notifications show the frame and the buttons there too. Allow notifications when the app asks. More → Notifications shows "through the app" there and links to Android's notification settings for Plateful.
 
 ## Access keys
 
