@@ -105,6 +105,17 @@ empty slot. Then the printer's own information applies again. "Reset" goes back 
 On the print page, slots the printer doesn't recognise are listed under "Not recognised" in the spool picker and lead
 to the same settings.
 
+## A spool runs out
+
+If a spool runs out and the printer has the same filament in another slot, it carries on by itself: the
+**Snapmaker U1** with "auto replenish filament" switched on at the printer (same vendor, type and color, or any color
+if the printer allows that), Bambu printers with an AMS backup spool. Plateful then shows "Printing · Refilling
+filament" with an info such as "Slot 4 ran out. The printer takes the same filament from slot 3 …", no "Resume"
+button, and sends an info notification instead of "paused". Until the print ends the card says which slot took over.
+
+If there is no matching spool, the printer pauses and waits for you: that stays a normal pause with "Resume". The U1
+pauses briefly for a refill too; if it hasn't started refilling after 45 seconds, Plateful shows it as a pause.
+
 ## Is the plate clear?
 
 Plateful remembers for each printer whether the plate is clear after the last print. A new print only starts after
