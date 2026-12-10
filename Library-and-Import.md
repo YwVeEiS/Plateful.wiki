@@ -6,8 +6,24 @@ The library shows all uploaded models as cards with thumbnails, search and sorti
 printed). Tapping a model opens the print flow. "Print again" takes the settings from the last print (see
 [[Printing]]).
 
-With "…" you can rename a model (the file extension stays) or delete it. Deleted models stay in the history. While a
-job with the model is queued or printing, it can't be deleted.
+- **Favourites:** the star on a card marks a model as a favourite.
+- **Filters:** the chips above the cards show All, Favourites, Printed or Never printed.
+- **Search** finds models by name and also by the material and printer of earlier prints (e.g. "PETG").
+
+With "…" you can open the history of a model, rename it (the file extension stays) or delete it. Deleted models stay
+in the history. While a job with the model is queued or printing, it can't be deleted.
+
+### History per model
+
+"…" → History lists every print of the model, newest first: date, printer, result (finished, failed, cancelled),
+settings (quality or process profile, supports, brim, own values, edited), filaments with colour and material, time,
+grams and cost, and the preview image. On a phone it opens from the bottom, on a desktop on the right.
+
+Each print has two buttons:
+
+- **Print with these settings** opens the print setup with the settings of that print and slices again.
+- **Exactly the same again** sends the same G-code once more (see "Print again" in [[Printing]]). It only shows while
+  the sliced file is still there (it is cleaned up some days after the print). The settings in the history stay.
 
 ## Opening links
 
