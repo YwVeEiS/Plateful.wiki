@@ -74,7 +74,7 @@ Everything is in the data folder (`./plateful-data` → `/data`):
 | `plateful.db` | SQLite database |
 | `files/` | uploaded models |
 | `slices/<id>/` | slice results and logs (removed after 48 h unless a queued job needs them) |
-| `timelapses/` | cached timelapse videos |
+| `timelapses/` | cached timelapse videos; `timelapses/archive/` holds the gallery copies |
 | `backups/` | daily database backups (14 by default, `BACKUP_KEEP`) |
 | `vapid.pem` | key for push notifications |
 

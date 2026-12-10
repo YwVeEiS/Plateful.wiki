@@ -62,8 +62,27 @@ Tapping a printer card opens the printer page:
   [Filament the printer doesn't recognise](#filament-the-printer-doesnt-recognise).
 - **Spool:** assign spools without a chip to a slot, see [[Spools and Statistics]].
 - **Failure detection** per printer, see [[Failure Detection and Notifications]].
-- **Timelapses:** watch, download and delete the videos on the printer. The server only downloads a video when you
-  watch it; Bambu AVI files are converted to MP4. Cached videos are removed after 14 days without being watched.
+- **Timelapses ("On the printer"):** watch, download and delete the videos on the printer. The server only downloads a
+  video when you watch it; Bambu AVI files are converted to MP4. Cached videos are removed after 14 days without being
+  watched. "To gallery" copies a video into the [timelapse gallery](#timelapse-gallery).
+
+## Timelapse gallery
+
+More → Timelapses shows the timelapses of all printers in one place, with preview, print name, printer, date and
+length. Filter by printer or favorites; tap a video to play it, then star, download, share or delete it.
+
+- **Automatic copy:** about two minutes after a print ends, Plateful fetches its timelapse from the printer and links
+  it to the print. On the U1 the video is found by the G-code name, on Bambu printers by its time (between start and
+  end + 15 minutes, otherwise the newest of the last day). Bambu printers only record when "Timelapse" was on for the
+  print. Prusa printers don't record timelapses.
+- **Older videos:** open the printer's timelapse list and tap "To gallery".
+- **Keeping:** starred videos stay forever. The others are deleted after 90 days, or oldest first once all copies
+  together exceed 20 GB (app settings `timelapse_keep_days`, `timelapse_max_gb`).
+- **Deleting** removes the copy on the server. Switch on "Also delete on the printer" to remove it from the printer
+  too. A deleted video is not copied again by itself.
+- **Sharing** uses the browser's share sheet with the video file; where that isn't available, use Download.
+- Bambu P1/A1 videos (AVI) need ffmpeg on the server (included in the Docker image). In the apps' local mode without
+  ffmpeg only MP4 videos (U1, X1) are copied, and only while the app is running.
 
 ## Filament the printer doesn't recognise
 

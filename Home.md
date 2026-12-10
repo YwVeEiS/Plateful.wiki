@@ -14,7 +14,7 @@ printers, their cameras and the queue.
 | Page | What it covers |
 |---|---|
 | [[Getting Started]] | Opening Plateful, accounts, layout, appearance |
-| [[Printers]] | Adding printers, printer page, camera, controls, timelapses, queue |
+| [[Printers]] | Adding printers, printer page, camera, controls, timelapses and the timelapse gallery, queue |
 | [[Printing]] | From model to print: printer, colors, settings, plates, preview |
 | [[Editing and Painting]] | Arrange, rotate, scale, center, cut, parts, painting, mixed colors |
 | [[Profiles]] | Your own filament and process profiles, import from Orca and Bambu Studio |
