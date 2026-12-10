@@ -34,10 +34,22 @@ it in. Plateful shows the title, image, author, license and the printable files.
 |---|---|
 | Printables | no sign-in needed (STL, 3MF, OBJ, ZIP) |
 | MakerWorld | model data without sign-in; downloading the 3MF needs the token of your own Bambu account (More → Accounts). Without a token: "Open on MakerWorld", download in the browser and drop the file |
-| Thingiverse | behind Cloudflare: download in the browser and drop the ZIP |
+| Thingiverse | behind Cloudflare: Plateful shows the steps (see below) |
 | direct link | any internet address ending in .stl, .3mf, .obj or .zip |
 
 ZIP packages: a single model continues directly. If there are several, you get a choice.
+
+### Thingiverse step by step
+
+Thingiverse only lets browsers download. For a Thingiverse link Plateful shows three steps:
+
+1. Tap "Open on Thingiverse".
+2. Tap "Download all files" there (single files are under "Files").
+3. Hand the file to Plateful:
+   - **Android app:** open the download (notification or Files app) → Share → Plateful. The print page opens by
+     itself. A ZIP with several models can't be shared this way: under "Print", tap the drop zone and pick the ZIP from
+     "Downloads".
+   - **Browser and Mac app:** drop the file on the drop zone under "Print" or tap it and choose the file.
 
 Addresses on your home network and on the server itself are blocked for downloads.
 
@@ -57,5 +69,6 @@ expires after a few months.
 - **Mac app:** the buttons "Open in Bambu Studio" (MakerWorld), "PrusaSlicer" (Printables) and `orcaslicer://` links
   open Plateful. Turn this on or off in the menu **Plateful → Slicer Buttons Open Plateful**. The app must be in
   `/Applications` for this.
-- **Android app:** share links and files (3MF, STL, OBJ, ZIP) from other apps to Plateful.
+- **Android app:** share links and files (3MF, STL, OBJ, ZIP) from other apps to Plateful. A ZIP with several models opens
+  under "Print" instead (drop zone → pick the ZIP).
 - **Web app:** when installed as a PWA, Plateful is a share target for links.
