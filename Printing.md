@@ -26,9 +26,13 @@
    - **⋯** has **Queue** (waits in the printer's queue until you start it) and **Upload only** (start it at the
      printer). When the printer is busy, the main button is "Queue".
    - If the printer still holds the last print, Plateful asks whether the plate is clear before slicing.
-   - Plateful doesn't start on its own if a spool may run out, the nozzle is too soft for the filament or the
-     printer can't start. The bar shows the reason, and a notification goes out
+   - Plateful doesn't start on its own if the nozzle is too soft for the filament or the printer can't start. The
+     bar shows the reason, and a notification goes out
      ([[Notifications|Failure-Detection-and-Notifications]]). Then check and tap "Print" yourself.
+   - If Spoolman says a spool may run out, that is only a warning: "Spoolman says about X g is missing in slot Y".
+     After a preview, "Print" or "Queue" asks first ("Print anyway"); with Print in one step the print starts and the
+     warning comes afterwards, also as a notification. The printer pauses when a spool runs out, so you can load
+     more.
 
 ## Smart settings
 

@@ -14,7 +14,8 @@ are off.
 - **Usage:** after every print from Plateful (cancelled prints proportionally), Plateful books grams and cost. For
   Bambu printers it also books the usage in Spoolman; the U1 does that itself.
 
-The print summary shows the estimated cost and warns you when a spool won't be enough.
+The print summary shows the estimated cost and warns you when a spool won't be enough (missing grams and slot).
+This never blocks a print: you can start it anyway, the printer pauses when the spool runs out.
 
 ## Statistics and history
 

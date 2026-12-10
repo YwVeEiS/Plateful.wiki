@@ -5,7 +5,7 @@
 | Folder | Contents |
 |---|---|
 | `backend/` | FastAPI (Python 3.12+), SQLite, tests; `app/engine/` slicer and scene, `app/printers/` printer drivers |
-| `frontend/` | Web app (Svelte 5, Vite, three.js); texts in `src/lib/locales/de.js` and `en.js` |
+| `frontend/` | Web app (Svelte 5, Vite, three.js); texts in `src/lib/locales/` (see below), pages in `src/pages/routes.js` |
 | `webapp/` | nginx config and Dockerfile for the web app container |
 | `apps/tauri/` | Desktop app (Tauri 2), local mode, slicing on the device |
 | `apps/android/` | Android app (Java without Gradle) with Orca and Python |
@@ -48,7 +48,29 @@ cd backend && .venv/bin/pytest -q
 cd frontend && npm test
 ```
 
-One test checks that `de.js` and `en.js` have the same keys and placeholders.
+One test checks that `de.js` and `en.js` (with their area files) have the same keys and placeholders.
+
+```bash
+cd frontend && npm run test:layout
+```
+
+The layout test (Playwright) builds the web app, opens every page and the main sheets in phone widths (320–412 px)
+with 120-character names and a mocked API, and checks that nothing makes the page wider than the screen. It uses
+Playwright's Chromium (`npx playwright install chromium`) or else the installed Chrome. The rule: the page never
+scrolls sideways. Long names are cut with "…" or wrap; bars that scroll on purpose (plate bar) scroll inside
+themselves.
+
+## Adding a feature
+
+Several features can be built in parallel without touching the same files:
+
+- **Database changes** go into a new file `backend/app/migrations/YYYYMMDD_<feature>.sql`. On start, after the
+  built-in migrations, the backend runs these files in name order, each once in its own transaction (foreign keys
+  off), and records them in `schema_migrations`. Never change a file that has already shipped.
+- **Texts** of a new area go into `frontend/src/lib/locales/de/<area>.js` and `en/<area>.js`. They are merged into
+  `de.js`/`en.js`; an area may add keys but never overwrite one.
+- **Pages** are registered in `frontend/src/pages/routes.js` (path, component, props, role, optional entry under
+  More). `App.svelte` and `More.svelte` read the register.
 
 ## Building the apps
 
