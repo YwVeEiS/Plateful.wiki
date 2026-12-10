@@ -1,5 +1,27 @@
 # Editing and Painting
 
+## Quick edit
+
+The quick bar above the 3D view has the four most common edits. Each button opens a small panel, and tapping the
+button again closes it. **More …** opens the full editor (below) on the matching tab.
+
+- **Size:** presets 50 · 75 · 100 · 150 · 200 %, or width/depth/height in mm. With the lock on, the size changes
+  evenly.
+- **Rotate:** ±90° around each axis. Smaller steps of 15° are under "More …".
+- **Lay flat:** tap the face that should rest on the plate.
+- **Copies:** enter how many pieces you need in total and tap "Arrange". If they don't fit on one plate, the rest go
+  onto more plates, which are printed one after another.
+
+If the model is bigger than the bed, Plateful says so right when the file opens and offers **Fit to bed**. This
+shrinks the model until it fits and puts it in the middle. One undo reverts it.
+
+In a 3MF project with several plates, a note says before the first change that only this plate is printed after
+editing.
+
+**Keyboard (desktop):** R rotates 90° on the plate (Shift+R the other way), S opens Size, L opens Lay flat,
+Ctrl/⌘+D copies, Del deletes the selected object, Ctrl/⌘+Z undoes, Ctrl/⌘+Y or Ctrl/⌘+Shift+Z redoes. The shortcuts
+don't fire while you are typing in a field.
+
 ## Editing
 
 "Edit" above the 3D view shows the whole plate. Tap an object and drag it to move it, or pick it from the list at the
