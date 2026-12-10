@@ -35,7 +35,7 @@ Tool mapping, RFID filament and the bed leveling and timelapse switches when pri
 
 ## Adding a printer
 
-Admins only: Printers → Add printer. Plateful searches the network (SSDP, mDNS and a network scan). For the first printer the guided walkthrough is easier, see [[Getting Started|Getting-Started#setting-up-the-first-printer]]. If a printer is not
+Admins only: Printers → Add printer. Plateful searches the network (SSDP, mDNS and a network scan). For the first printer the guided walkthrough is easier, see [Getting Started](Getting-Started#setting-up-the-first-printer). If a printer is not
 found, use "Enter manually" with its IP address. If Plateful can't tell the model (any Klipper printer other than
 the U1), it asks for it first.
 
