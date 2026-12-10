@@ -9,6 +9,10 @@ version is only needed when the app itself changes (local mode, slicing on the d
 - arm64, Android 10 or newer. The start page is the same as on the Mac: a server address or "Local on this device".
 - Share links and 3MF/STL/OBJ/ZIP files to Plateful, and sign in to MakerWorld inside the app.
 - In local mode, Android shows the notification "Plateful is running locally" with "Stop".
+- Home screen widget "Print progress" (long-press the home screen → Widgets → Plateful): progress, remaining time
+  and preview of the running prints, from 2×1 (one printer) up to 4×2 (up to four). Tap a printer to open its page.
+  While a print runs it refreshes every 10 seconds, otherwise about every 15 minutes; an older state shows its time.
+  With no print running it says "All printers idle". Sign in in the app first.
 - Install: download the APK from the Releases page and open it. To build it yourself, see [[Development]].
 
 ### What's special about it

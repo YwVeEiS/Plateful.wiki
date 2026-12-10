@@ -52,7 +52,8 @@ More → Access keys: keys (`plf_…`) for other programs, for example home auto
 only once and has the rights of your account. Up to 20 per account. Programs send it as
 `Authorization: Bearer plf_…`.
 
-Useful endpoints: `GET /api/printers` (printers with their state),
+Useful endpoints: `GET /api/printers` (printers with their state), `GET /api/printers/summary` (short list:
+status, progress, remaining time, print name, preview URL),
 `/api/printers/<id>/cameras/main/snapshot.jpg` and `/api/printers/<id>/thumbnail.png`.
 
 Programs in a Docker network reach Plateful most easily at its LAN address (`http://<your-server>:8320`), not
