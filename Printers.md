@@ -128,6 +128,33 @@ someone confirms "Yes, plate is clear".
 "Queue" in the print flow adds a job to the printer's queue. It starts once the printer is free and the plate has
 been confirmed as clear. The server deletes old slice results after 48 hours, unless a queued job still needs them or the print ended less than 7 days ago (for "Print again").
 
+## Queue across printers
+
+"Print this wherever red PLA is loaded": on the print page, choose **Next free printer** at the top of the printer
+list. The preview stays on the printer shown; instead of the slots you choose the **wished colours** (material and
+colour per filament, taken from that printer, tap one to pick any colour loaded in some printer), **Colour**
+similar · any · exact (default similar: same material, similar colour) and optionally **Only on** some printers.
+**Queue** adds the order; several plates or copies become one order each.
+
+More → **Queue** lists the orders (the printers page shows "3 orders waiting"): order (up/down), status (waiting,
+slicing, ready, printing), which printers fit or what is missing ("No printer has PETG loaded"), remove.
+
+A printer takes an order when it is online and idle or finished, has no Plateful job waiting or running, isn't
+reserved for another order, is allowed, its bed is big enough (the arrangement is moved to the middle of its bed),
+its nozzle fits (carbon or glass fibre needs a hardened nozzle) and it has every wished filament loaded. Among
+those, the closest colours win, then the printer that has been free the longest. Plateful then slices the order for
+that printer (10 to 60 seconds) and keeps the printer reserved:
+
+- Normally a notification "'Holder' is ready for P1S – plate clear? Start". Tap it, confirm the plate, it starts.
+  **Another printer** gives the printer back; the order then waits for a different one.
+- Printers with **Use the next free plate automatically** (printer settings, off by default, admins only) start
+  a fitting order without asking, as soon as the plate has been confirmed clear ("Plate is clear" on the printer
+  card).
+
+Nothing starts without the plate confirmed clear, and a reason to look first (nozzle too soft) always waits for you.
+Other Klipper printers usually don't report their filament: they only take orders with colour "any". The queue per
+printer stays as it is. In local mode (Android, Mac) orders are only handed out while the local server runs.
+
 ## Skipping objects
 
 With two or more objects on a plate, the printer card shows **Objects** while printing (Bambu and Klipper). It shows

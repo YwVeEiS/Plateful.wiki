@@ -57,7 +57,8 @@ printers, cameras, statistics or profiles and can't slice.
 - **Admin:** a notification "New print wish from …" and a **Wishes** tab with a badge for open wishes (it appears
   once there is a wish account). **Approve** tells the wisher and opens the print page with the model; the wish is
   shown at the top. The print you start or queue there is linked to the wish, which then follows it (queued,
-  printing, done; if the print fails it goes back to approved). Keep the page open until the print has started when
+  printing, done; if the print fails it goes back to approved). With **Next free printer** the wish follows the
+  order of the queue across printers instead (see [[Printers]]). Keep the page open until the print has started when
   you use "Print" directly after slicing. **Decline** with a short message.
 
 ## Layout
