@@ -29,7 +29,7 @@ Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pre
    calibration is off for this print (it would overwrite pressure advance).
 3. The page shows the progress and the camera. When the print is done you get a notification.
 4. Tap the best field or band. Plateful shows the change as "before → after".
-5. **Apply** saves the value. **Discard** throws the test away. "Already printed? Evaluate now" skips straight to
+5. **Apply** saves the value. **Discard** throws the test away. "Printed already? Evaluate now" skips straight to
    picking.
 
 ## Where the value goes
