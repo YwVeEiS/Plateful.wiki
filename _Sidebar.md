@@ -6,6 +6,7 @@
 - [[Printing]]
 - [[Editing and Painting]]
 - [[Profiles]]
+- [[Calibration]]
 - [[Library and Import]]
 - [[Spools and Statistics]]
 - [[Failure Detection and Notifications]]

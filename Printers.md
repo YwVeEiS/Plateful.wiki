@@ -102,6 +102,8 @@ card (printer list or printer page) and pick:
 The setting applies until the printer reports another spool in that slot: a chip, another material or color, or an
 empty slot. Then the printer's own information applies again. "Reset" goes back to it right away.
 
+**Calibrate** in the same sheet starts a guided [[Calibration]] for the slot.
+
 On the print page, slots the printer doesn't recognise are listed under "Not recognised" in the spool picker and lead
 to the same settings.
 

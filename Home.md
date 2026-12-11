@@ -18,6 +18,7 @@ printers, their cameras and the queue.
 | [[Printing]] | From model to print: printer, colors, settings, plates, preview |
 | [[Editing and Painting]] | Arrange, rotate, scale, center, cut, parts, painting, mixed colors |
 | [[Profiles]] | Your own filament and process profiles, import from Orca and Bambu Studio |
+| [[Calibration]] | Guided temperature, flow and pressure advance tests that save into a profile of their own |
 | [[Library and Import]] | Library, opening links, model search, MakerWorld, sharing |
 | [[Spools and Statistics]] | Spoolman, usage, cost, history |
 | [[Failure Detection and Notifications]] | Spaghetti detection, push, access keys, MCP |
