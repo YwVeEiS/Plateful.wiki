@@ -2,15 +2,23 @@
 
 ## Quick edit
 
-The quick bar above the 3D view has the four most common edits. Each button opens a small panel, and tapping the
-button again closes it. **More …** opens the full editor (below) on the matching tab.
+The quick bar above the 3D view has the most common edits. Size, Rotate, Lay flat and Copies open a small panel, and
+tapping the button again closes it. **More …** opens the full editor (below) on the matching tab. Center and Orient
+act right away with one tap. On a phone the six buttons sit in two rows of three, on a wider screen in one row.
 
 - **Size:** presets 50 · 75 · 100 · 150 · 200 %, or width/depth/height in mm. With the lock on, the size changes
   evenly.
 - **Rotate:** ±90° around each axis. Smaller steps of 15° are under "More …".
-- **Lay flat:** tap the face that should rest on the plate, or tap **Orient automatically** (see below).
+- **Lay flat:** tap the face that should rest on the plate.
 - **Copies:** enter how many pieces you need in total and tap "Arrange". If they don't fit on one plate, the rest go
   onto more plates, which are printed one after another.
+- **Center:** moves all objects together to the middle of the bed, gaps stay. If they are already there, a short
+  note says so.
+- **Orient:** Orient automatically (see below).
+
+A single object starts in the middle of the bed when the file opens, also a 3MF that was placed off-centre. Several
+objects keep their arrangement, and Plateful never moves an object back after you moved it yourself. A 3MF project
+with several plates stays as it is. One undo reverts the centring.
 
 If the model is bigger than the bed, Plateful says so right when the file opens and offers **Fit to bed**. This
 shrinks the model until it fits and puts it in the middle. One undo reverts it.
@@ -19,12 +27,12 @@ In a 3MF project with several plates, a note says before the first change that o
 editing.
 
 **Keyboard (desktop):** R rotates 90° on the plate (Shift+R the other way), S opens Size, L opens Lay flat,
-Ctrl/⌘+D copies, Del deletes the selected object, Ctrl/⌘+Z undoes, Ctrl/⌘+Y or Ctrl/⌘+Shift+Z redoes. The shortcuts
+C centers, O orients automatically, Ctrl/⌘+D copies, Del deletes the selected object, Ctrl/⌘+Z undoes, Ctrl/⌘+Y or Ctrl/⌘+Shift+Z redoes. The shortcuts
 don't fire while you are typing in a field.
 
 ## Orient automatically
 
-**Orient automatically** (in the quick bar under "Lay flat" and in the full editor) lays the model down so it prints
+**Orient automatically** ("Orient" in the quick bar, and in the full editor) lays the model down so it prints
 with as little support as possible and stands safely. It works on the selected object, or on every object one by one
 when nothing is selected. A short note says what it did, for example "Overhangs 12 cm² → 0 cm²", or "Already
 oriented well" if nothing is better. One undo reverts it, like any other edit.
