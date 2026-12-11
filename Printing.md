@@ -45,8 +45,10 @@ Plateful looks at the model in the browser and suggests the settings a beginner 
 - **Brim:** suggested when the model stands on a small area for its height, and always for ABS, ASA, PC and nylon.
 - If you pick supports or brim yourself, Plateful keeps your choice for this model. "Use the suggestion" goes back.
   Quality and strength are remembered between models, supports and brim are not.
-- **Best orientation (STL/OBJ):** if the model has clearly fewer overhangs on another face, Plateful lies it down that
-  way and shows it in the 3D view. "As in the file" undoes it. 3MF projects stay as they are.
+- **Best orientation (STL/OBJ):** if another face is clearly better (fewer overhangs, or the model would tip over),
+  Plateful lies the model down that way when the file opens and shows it in the 3D view. With several objects, each
+  one is checked on its own. "As in the file" undoes it. 3MF projects stay as they are; use **Orient
+  automatically** in the editor (see [[Editing and Painting]]).
 - STL and OBJ files are sliced exactly as the 3D view shows them. Orca doesn't turn them on its own.
 - Limits: bridges are only found along the X and Y axes, so a diagonal bridge can count as an overhang. There is no
   suggestion for infill or strength yet.

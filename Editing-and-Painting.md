@@ -8,7 +8,7 @@ button again closes it. **More …** opens the full editor (below) on the matchi
 - **Size:** presets 50 · 75 · 100 · 150 · 200 %, or width/depth/height in mm. With the lock on, the size changes
   evenly.
 - **Rotate:** ±90° around each axis. Smaller steps of 15° are under "More …".
-- **Lay flat:** tap the face that should rest on the plate.
+- **Lay flat:** tap the face that should rest on the plate, or tap **Orient automatically** (see below).
 - **Copies:** enter how many pieces you need in total and tap "Arrange". If they don't fit on one plate, the rest go
   onto more plates, which are printed one after another.
 
@@ -22,13 +22,30 @@ editing.
 Ctrl/⌘+D copies, Del deletes the selected object, Ctrl/⌘+Z undoes, Ctrl/⌘+Y or Ctrl/⌘+Shift+Z redoes. The shortcuts
 don't fire while you are typing in a field.
 
+## Orient automatically
+
+**Orient automatically** (in the quick bar under "Lay flat" and in the full editor) lays the model down so it prints
+with as little support as possible and stands safely. It works on the selected object, or on every object one by one
+when nothing is selected. A short note says what it did, for example "Overhangs 12 cm² → 0 cm²", or "Already
+oriented well" if nothing is better. One undo reverts it, like any other edit.
+
+How it decides: Plateful tries the six main directions, the biggest flat faces and the faces of the biggest overhangs.
+It rates each one by the overhang that would need support, whether the part stands safely (the centre of mass must
+sit well inside the area that touches the bed, so tall thin parts are laid down), the height (a little, for print
+time) and how big the face on the bed is. The calculation runs in the background and stops after 1.5 seconds with
+the best result so far, so large models don't freeze the phone. Objects that would overlap after turning are arranged
+anew.
+
+The result can look worse than intended, for example with the nice top facing down. Then undo it or lay it flat by
+hand.
+
 ## Editing
 
 "Edit" above the 3D view shows the whole plate. Tap an object and drag it to move it, or pick it from the list at the
 top of the panel ("All objects" means nothing is selected). Plateful only slices after you tap "Done".
 
 Always in view at the top: **undo** and **redo** (up to 50 steps), **Copy**, **Lay flat** (then tap the face that
-should be at the bottom) and **Delete** for the selected object.
+should be at the bottom), **Delete** for the selected object and **Orient automatically**.
 
 - **Rotate:** turn on the plate, tilt forward/back or tilt sideways, in steps of 15° and 90°. Without a selection it
   applies to all objects.
