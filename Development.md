@@ -70,7 +70,11 @@ Several features can be built in parallel without touching the same files:
 - **Texts** of a new area go into `frontend/src/lib/locales/de/<area>.js` and `en/<area>.js`. They are merged into
   `de.js`/`en.js`; an area may add keys but never overwrite one.
 - **Pages** are registered in `frontend/src/pages/routes.js` (path, component, props, role, optional entry under
-  More). `App.svelte` and `More.svelte` read the register.
+  More). `App.svelte` and `More.svelte` read the register. Wish accounts (role `requester`) only open pages marked
+  `requester: true`.
+- **API routes for wish accounts** are an allow list (`REQUESTER_ALLOWED` in `backend/app/main.py`); everything else
+  answers 403 `requester_forbidden`. A new router stays closed to them unless it is added there on purpose;
+  `tests/test_family.py` walks all routes and fails for an unexpected open one.
 
 ## Building the apps
 

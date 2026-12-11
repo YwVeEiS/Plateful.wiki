@@ -33,10 +33,32 @@ At the end of the setup assistant, "Set up printer" starts a guided walkthrough 
 ## Accounts
 
 - The first account is created by the setup assistant and is an admin.
-- More accounts are created with **invite links** only: More → Users & invites. Each link is for the user or admin
-  role, is valid for 1, 7 or 30 days and works once.
+- More accounts are created with **invite links** only: More → Users & invites. Each link is for the wish account,
+  user or admin role, is valid for 1, 7 or 30 days and works once. An admin can change the role of an account later.
+
+| Role | May |
+|---|---|
+| **Admin** | everything, including accounts and settings |
+| **User** | print and control printers |
+| **Wish account** | only wish for prints (family mode, see below) |
 - Forgotten password: an admin creates a reset link under More → Users & invites. It is valid for 24 hours.
 - Logins stay valid for 90 days (`SESSION_DAYS`).
+
+## Family mode (wish accounts)
+
+Children or flatmates get a **wish account**. They can't start anything by accident or touch a printer: they see no
+printers, cameras, statistics or profiles and can't slice.
+
+- **Wish account:** the tab bar shows Wishes, Find, Library and More. Find a model (upload, link, Printables search,
+  test models), then **Wish** instead of printing: 3D preview, colors from the filaments loaded right now (only color
+  and material, no printer names) or "any color", number of pieces, a note → "Send wish". Under Wishes it follows the
+  status: Waiting · Approved · In the queue · Printing (percent, no picture) · Done · Declined (with the admin's
+  message). An open wish can be taken back. Every change is a notification.
+- **Admin:** a notification "New print wish from …" and a **Wishes** tab with a badge for open wishes (it appears
+  once there is a wish account). **Approve** tells the wisher and opens the print page with the model; the wish is
+  shown at the top. The print you start or queue there is linked to the wish, which then follows it (queued,
+  printing, done; if the print fails it goes back to approved). Keep the page open until the print has started when
+  you use "Print" directly after slicing. **Decline** with a short message.
 
 ## Layout
 
