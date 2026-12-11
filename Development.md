@@ -58,7 +58,8 @@ The layout test (Playwright) builds the web app, opens every page and the main s
 with 120-character names and a mocked API, and checks that nothing makes the page wider than the screen. It uses
 Playwright's Chromium (`npx playwright install chromium`) or else the installed Chrome. The rule: the page never
 scrolls sideways. Long names are cut with "…" or wrap; bars that scroll on purpose (plate bar) scroll inside
-themselves.
+themselves. It also opens the print page in two-column widths (1024–1920 px): there the window must not scroll,
+the plate stays in place and only the settings column scrolls (`Page` option `fit`).
 
 ## Adding a feature
 
