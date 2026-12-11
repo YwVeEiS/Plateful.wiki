@@ -1,5 +1,7 @@
 # Troubleshooting
 
+For problems with the printed part itself (strings, warping, gaps …) use the [[Print Failed Help]].
+
 | Problem | Cause and fix |
 |---|---|
 | Page doesn't load | Is the `plateful-webapp` container running? Over a domain: does the DNS entry point to the server or reverse proxy? From outside: is the VPN on? |

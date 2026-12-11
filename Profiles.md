@@ -50,7 +50,8 @@ can search by words, for example "pla basic u1". The editor opens afterwards.
 - "Advanced" shows the values of the selected profile as defaults.
 - For 3MF projects sliced with their own settings ("File settings"), your own profiles don't apply.
 
-Profiles created by a [[Calibration]] are named "… · calibrated (<printer> <slot>)" and are assigned to that slot.
+Profiles created by a [[Calibration]] are named "… · calibrated (<printer> <slot>)", those from the [[Print Failed Help]]
+"… · adjusted (<printer> <slot>)". Both are assigned to that slot.
 
 ## When the base profile doesn't fit the printer
 

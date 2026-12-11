@@ -24,7 +24,9 @@ More → Statistics and history (also from the printer page): for 30 days, 12 mo
 total. It shows the number of prints, success rate, print time, filament, cost (filament + electricity), cost per
 month stacked by filament and electricity, materials with colors, a line per printer (success rate, average cost per
 print, kWh), the most printed models and the history with the cost split per print. An entry in the history opens
-"Print again".
+"Print again", the light bulb next to it the [[Print Failed Help]].
+
+Finished prints rated "Something went wrong" don't count as a success and are marked in the history.
 
 Only prints started from Plateful are counted.
 
