@@ -170,3 +170,16 @@ foreign host name (protection against DNS rebinding) and exits when the app exit
 
 The wiki is its own Git repository (`Plateful.wiki.git`). Pages are Markdown files; spaces in the title become `-`
 in the file name. `_Sidebar.md` is the navigation.
+
+## Performance notes
+
+- **Web app assets** are pre-compressed: `webapp/compress-assets.mjs` writes a gzip level 9 `.gz` next to every text
+  file in `dist/assets` (run by `webapp/Dockerfile`; when you copy the web app files yourself, run it after
+  `npm run build`). nginx serves them with `gzip_static`; other responses are compressed on the fly (level 5).
+- **3D views render on demand** (`lib/renderOnDemand.js`): `ModelView` and `LayerView` draw only after `invalidate()`.
+  Editor and painter commands trigger it automatically; anything else that changes the scene must call it, or the
+  picture stays as it was. Nothing is drawn while the tab is hidden.
+- **Polling** goes through `lib/every.js`, which pauses while the tab is hidden and loads at once when it comes back.
+  Prefer a live event over polling where one exists (`detection`, `wish`).
+- **Database:** indexes on `jobs(slice_id, status)` and `jobs(finished_at)`; connections use `synchronous=NORMAL`
+  in WAL mode. The layer preview is stored as `layers.bin.gz` in the slice folder and sent as is.
