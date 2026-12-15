@@ -56,5 +56,5 @@ statistics. It controls printers on the LAN directly.
 
 - **Mac:** Orca is downloaded from GitHub the first time (Snapmaker Orca 2.4.1, checksum verified) and re-signed
   locally. Data is stored under `~/Library/Application Support/<app ID>/local/`.
-- **Android:** Orca is built in (APK about 95 MB).
+- **Android:** Orca is built in (APK about 87 MB).
 - Windows/Linux: prepared in the code, but without build scripts and untested.

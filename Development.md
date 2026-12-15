@@ -69,9 +69,11 @@ Several features can be built in parallel without touching the same files:
   built-in migrations, the backend runs these files in name order, each once in its own transaction (foreign keys
   off), and records them in `schema_migrations`. Never change a file that has already shipped.
 - **Texts** of a new area go into `frontend/src/lib/locales/de/<area>.js` and `en/<area>.js`. They are merged into
-  `de.js`/`en.js`; an area may add keys but never overwrite one.
+  `de.js`/`en.js`; an area may add keys but never overwrite one. Each language is one chunk
+  (`messages-<lang>.js`); only the active language is loaded, German only when a key is missing.
 - **Pages** are registered in `frontend/src/pages/routes.js` (path, component, props, role, optional entry under
-  More). `App.svelte` and `More.svelte` read the register. Wish accounts (role `requester`) only open pages marked
+  More). Each page is its own chunk: register it with `lazy(() => import('./Page.svelte'))`, never with a static
+  import, or it ends up in the main bundle again. `App.svelte` and `More.svelte` read the register. Wish accounts (role `requester`) only open pages marked
   `requester: true`.
 - **API routes for wish accounts** are an allow list (`REQUESTER_ALLOWED` in `backend/app/main.py`); everything else
   answers 403 `requester_forbidden`. A new router stays closed to them unless it is added there on purpose;
@@ -82,11 +84,13 @@ Several features can be built in parallel without touching the same files:
 **Set your own app ID first.** The source uses the placeholder `com.example.plateful`.
 
 - **Mac:** `PLATEFUL_APP_ID=io.github.yourname.plateful apps/tauri/local/build-mac.sh` (web app + backend via
-  PyInstaller, about 50 MB). The result is in `apps/tauri/src-tauri/target/release/bundle/macos/Plateful.app`. Copy
+  PyInstaller, about 40 MB). The result is in `apps/tauri/src-tauri/target/release/bundle/macos/Plateful.app`. Copy
   it to `/Applications`. `ORCA_BUNDLE=1` builds Orca into the app.
 - **Android:** `PLATEFUL_APP_ID=io.github.yourname.plateful apps/android/build.sh --install <device>` builds
   `build/Plateful.apk` and installs it via adb (for example over Wireless Debugging). The runtime (Orca, Python) is in
-  `apps/android/build/runtime` and is only rebuilt when needed. Back up the signing key `~/.android/plateful.keystore`;
+  `apps/android/build/runtime` and is only rebuilt when needed (needs Docker). Both apps install
+  `backend/requirements-device.txt` (the server's pins without Web Push); keep it in line with `requirements.txt`,
+  a test checks this. Back up the signing key `~/.android/plateful.keystore`;
   otherwise updates only install after uninstalling. Raise `PLATEFUL_VERSION_CODE` for every release.
 - **iPhone/iPad:** `PLATEFUL_APP_ID=io.github.yourname.plateful apps/ios/build.sh --sim` builds with `xcodebuild`
   (Xcode 16 or newer) and starts the app in the simulator. For a device: sign in with your Apple ID in Xcode
@@ -183,3 +187,6 @@ in the file name. `_Sidebar.md` is the navigation.
   Prefer a live event over polling where one exists (`detection`, `wish`).
 - **Database:** indexes on `jobs(slice_id, status)` and `jobs(finished_at)`; connections use `synchronous=NORMAL`
   in WAL mode. The layer preview is stored as `layers.bin.gz` in the slice folder and sent as is.
+- **Requests:** one ASGI middleware (`main.Gate`) looks up the session once and keeps it in `request.state.user`;
+  `current_user` and `get_db` reuse it. The live channel sends to all clients at once with 2 s per client and drops
+  slow ones (the web app reconnects).
