@@ -67,6 +67,13 @@ Plateful looks at the model in the browser and suggests the settings a beginner 
 In 3MF projects with several plates, the check mark on a plate adds it to the selection. All selected plates are
 sliced in one run. "Print" starts the plate that is shown, and the others go into the queue of the same printer.
 
+## Check before printing
+
+Before you print, a card lists typical beginner traps and how to fix them: a build plate that doesn't suit the
+material, TPU in the AMS, a material that needs an enclosure, damp filament (AMS humidity), Orca's own warnings, a
+small contact area or overhangs without supports. Where possible a button fixes it. The warnings never block the
+print. Settings have an ⓘ with a short explanation in plain words.
+
 ## Layer preview
 
 "Preview" opens the layer view, and "Model | Layers" switches between the model and the layers. The slider (or −/+ and the arrow keys) shows the print

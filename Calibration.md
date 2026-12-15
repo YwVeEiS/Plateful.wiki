@@ -1,7 +1,7 @@
 # Calibration
 
-Plateful guides you through three test prints for a new filament: **temperature**, **flow** and **pressure
-advance**. You print a test, tap the best-looking field or spot, and Plateful saves the value in a filament profile
+Plateful guides you through test prints for a new filament: **temperature**, **flow**, **pressure advance**,
+**retraction** (length and, optionally, speed) and **max volumetric speed**. You print a test, tap the best-looking field or spot, and Plateful saves the value in a filament profile
 of its own for that slot. Nothing is written to the printer or to Spoolman.
 
 ## Starting a test
@@ -19,6 +19,9 @@ of its own for that slot. Nothing is written to the printer or to Spoolman.
 | Temperature | A tower, each block 5 °C colder (PLA 230→190 °C, PETG 260→230 °C, ABS/ASA 270→240 °C, TPU 240→210 °C) | The cleanest block (bridges, strings, surface) |
 | Flow | Nine small fields with a little more or less material (−4 % … +4 %) | The smoothest field, without grooves or ridges |
 | Pressure advance | A tower with sharp corners, the value rises by one step per millimetre | The height with the cleanest corners (measure with a ruler: 1 mm = 1 step) |
+| Retraction length | Orca's retraction tower, one value per mm (direct drive 0–2 mm in 0.1 steps, bowden 1–6 mm in 0.2 steps) | The lowest height without strings |
+| Retraction speed (optional) | The same tower with the current length, the speed rises per mm up to the printer's limit | The height with the fewest strings |
+| Max volumetric speed | A cylinder in spiral vase mode, the speed rises per mm | The first height where the wall turns matt or gets gaps; Plateful takes 15 % less |
 
 Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pressure advance about 20 min.
 
@@ -39,6 +42,9 @@ Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pre
 - Flow: new flow ratio = old flow ratio + the field's offset (like Orca's linear mode).
 - Pressure advance: switched on with the picked value.
 - Temperature: nozzle temperature = picked block, first layer 5 °C higher.
+- Retraction: `filament_retraction_length` and `filament_retraction_speed`.
+- Max volumetric speed: `filament_max_volumetric_speed` (15 % below the picked height, capped per material and
+  nozzle). The time shown for this test is too high: Orca plans it at 50 mm/s before the speeds are raised.
 - The profile appears under [[Profiles]] and can be edited or deleted like any other.
 
 ## Printer support
