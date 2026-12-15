@@ -70,7 +70,11 @@ sliced in one run. "Print" starts the plate that is shown, and the others go int
 ## Layer preview
 
 "Preview" opens the layer view, and "Model | Layers" switches between the model and the layers. The slider (or −/+ and the arrow keys) shows the print
-up to the selected layer. It is colored by feature (outer wall, infill, supports …) or by filament.
+up to the selected layer. The switch at the top left of the view colors it by feature (outer wall, infill,
+supports …) or by filament, in the colors of the assigned slots or spools. Multi-color prints start with filament
+colors and show a legend (color, material, slot), single-color prints start with features; your choice is
+remembered. Below weight and print time the preview shows how long slicing took ("Sliced in 4.2 s", including the
+wait for a free slicer; "Sliced on this device in …" in the apps).
 
 ## Print again
 
