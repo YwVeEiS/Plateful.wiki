@@ -190,3 +190,10 @@ in the file name. `_Sidebar.md` is the navigation.
 - **Requests:** one ASGI middleware (`main.Gate`) looks up the session once and keeps it in `request.state.user`;
   `current_user` and `get_db` reuse it. The live channel sends to all clients at once with 2 s per client and drops
   slow ones (the web app reconnects).
+- **Klipper/U1 status** comes over the Moonraker WebSocket (`printer.objects.subscribe`); HTTP polling only takes
+  over while the socket is down (retried with backoff, 5 s to 5 min). Commands to the printer stay on HTTP.
+- **Uploads** are streamed straight into the target file, the SHA-256 is computed in the same pass. STL models are
+  served gzipped; 3MF not (already a ZIP).
+- **Slicing on the device** skips the model download when the app already has the model (same SHA-256).
+- **Text parts** use a Latin subset of the font (`frontend/scripts/subset-font.mjs`); a missing character shows a
+  placeholder.
