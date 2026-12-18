@@ -8,6 +8,7 @@
 | Other Klipper printers | Moonraker (port 7125) | pick the model and nozzle size |
 | Bambu Lab P1S | MQTT (8883) + FTPS (990) | LAN mode with developer mode, serial number and access code |
 | Bambu Lab X1C | like the P1S, camera via RTSPS (322) | additionally "LAN Mode Liveview" turned on at the printer |
+| QIDI Plus4 / Q2 / Max4 with QIDI Box (experimental) | Moonraker (port 7125) | none; Max4: import the printer profile |
 | Anycubic Kobra S1 / S1 Max (experimental) | LAN Mode: MQTT over TLS (9883), camera HTTP-FLV (18088) | LAN Mode turned on at the printer (Settings → Network → LAN Mode) |
 
 In cloud mode a Bambu printer rejects jobs from Plateful. The P1S only accepts a few MQTT connections at a time (see
@@ -44,6 +45,14 @@ Tool mapping, RFID filament and the bed leveling and timelapse switches when pri
 the number of lanes (0–16, empty = automatic) in the printer settings. Plateful then shows that many tools. Such a
 printer can't switch lanes, so filament n must sit in lane n: Plateful preselects it that way, the check before
 printing warns if it doesn't match (with a button that fixes it), and the start is refused otherwise.
+
+**QIDI Box (experimental):** on a QIDI Plus4, Q2 or Max4 with a QIDI Box, Plateful reads the box slots from
+Klipper's saved variables and shows them as tools 1A–1D, 2A–2D like on the printer's screen (material, color and
+vendor from the printer's filament list). Before the print starts, Plateful sets the slot of every filament with
+`SAVE_VARIABLE`; the printer keeps that mapping after the print. Print again can map the filaments anew. The box is
+only used when the printer reports it; lanes set by hand are ignored then. The Plus4 and Q2 have slicer profiles,
+for the Max4 import the printer profile from QIDI Studio or Orca under [[Profiles]]. Not yet tested on a real
+printer; test guide: [qidi-testing.md](https://github.com/YwVeEiS/Plateful/blob/develop/docs/qidi-testing.md).
 
 ## Adding a printer
 
