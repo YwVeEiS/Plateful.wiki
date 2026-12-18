@@ -14,7 +14,7 @@
 3. **Settings:** quality (Fast/Normal/Fine) and supports (Off/Automatic/Everywhere). Plateful suggests supports and
    brim from the model (see [Smart settings](#smart-settings)) and explains its choice under Supports.
 4. **More settings** (folded, shows a short summary): brim, strength, process profile (if you have your own or want
-   one of Orca's), mixed colors, print options (bed leveling, on by default; flow calibration and timelapse; Bambu and U1 only) and
+   one of Orca's), mixed colors, print options (bed leveling, on by default; timelapse; Bambu and U1 only; on the X1C also "Let the printer measure flow dynamics", see [[Calibration]]) and
    **Advanced** with about 30 Orca settings. The advanced fields show what applies without changes. Changed values are
    green and only apply to this print. When a process profile is selected, the quality choice is hidden.
 5. **Print or preview** with the bar at the bottom:

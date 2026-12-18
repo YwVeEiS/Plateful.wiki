@@ -57,5 +57,9 @@ Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pre
 
 - **Snapmaker U1 and other Klipper printers:** `SET_PRESSURE_ADVANCE` for the active tool.
 - **Bambu Lab P1S and X1C:** `M900`.
+- **X1C (lidar):** the printer can also measure pressure advance itself at the print start ("Let the printer
+  measure flow dynamics", a few minutes per print). On the print page this switch is on by default and off when
+  every slot the print uses has a pressure advance in its profile (e.g. after this test). The P1S has no lidar:
+  no switch there, it is always off. The calibration page points this out at the pressure advance test.
 - **Prusa (`M572`) and Marlin (`M900`):** pressure advance is marked experimental there (the command is written but
   not tested on a real printer).
