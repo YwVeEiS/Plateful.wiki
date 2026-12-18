@@ -48,6 +48,19 @@ cd backend && .venv/bin/pytest -q
 cd frontend && npm test
 ```
 
+Lint and format (CI checks both on every pull request, together with all tests and the build):
+
+```bash
+cd backend && .venv/bin/ruff check && .venv/bin/ruff format --check
+```
+
+```bash
+cd frontend && npm run lint && npm run check
+```
+
+`ruff format` and `npm run format` fix the formatting. The one-off formatting commit is listed in
+`.git-blame-ignore-revs`.
+
 One test checks that `de.js` and `en.js` (with their area files) have the same keys and placeholders.
 
 ```bash
@@ -65,6 +78,17 @@ the plate stays in place and only the settings column scrolls (`Page` option `fi
 ## Adding a feature
 
 Several features can be built in parallel without touching the same files:
+
+- **Backend structure:** imports point one way: infrastructure ← `engine/`, `printers/` ← services ←
+  routers (`printing/`, `importer`, `dispatch`, `orders`, `printers/api`). Cross-calls go through `hooks.py`
+  (e.g. job ended → stats, spools); `tests/test_import_layers.py` fails on cycles or app imports inside functions.
+  `printing` is a package (`files`, `slices`, `device_slices`, `jobs`, `objects`, `repeat`, `lifecycle`).
+- **Async handlers:** a route is `async` only if it really awaits (printer, subprocess, upload stream); file, zip and
+  heavy SQLite work goes into `asyncio.to_thread`. `tests/test_event_loop.py` fails if a step blocks the loop for
+  more than 100 ms.
+- **Printer features** are asked for through `capabilities` (adapter + catalog, delivered with `/api/printers` and
+  `/api/catalog`), not through the protocol or model id. New printer: see
+  [adding-a-printer.md](https://github.com/YwVeEiS/Plateful/blob/develop/docs/adding-a-printer.md).
 
 - **Database changes** go into a new file `backend/app/migrations/YYYYMMDD_<feature>.sql`. On start, after the
   built-in migrations, the backend runs these files in name order, each once in its own transaction (foreign keys
