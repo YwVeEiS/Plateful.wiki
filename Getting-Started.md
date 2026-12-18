@@ -68,11 +68,11 @@ printers, cameras, statistics or profiles and can't slice.
 | **Printers** | All printers as cards with camera image, status and progress |
 | **Print** | Drop a model, paste a link or search, then slice and print |
 | **Library** | All uploaded models, "Print again" |
-| **More** | Account, appearance, notifications, access keys, accounts (MakerWorld), spools, statistics, profiles, administration |
+| **More** | Account, then groups: Printing (printers, queue, profiles, stats & history, timelapses), Material (spools, materials), Learn & calibrate (first steps, calibrate), Settings (appearance, help & notes, notifications, slicing mode in the app), Connections (linked accounts, access keys), Admin (admins only), About |
 
 On a phone the tab bar is at the bottom. From tablet width on, it is on the left.
 
 ## Appearance
 
 Under More → Appearance you can choose light, dark or automatic mode, one of ten accent colors per account, and the
-language (English, German or the device language).
+language (English, German or the device language). Switches for notes and help are under More → Help & notes.

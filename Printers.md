@@ -93,7 +93,7 @@ account that started the print. The printer page shows a banner and a sheet with
 pictures (too high / good / too low). "Looks bad" offers to cancel the print and lists what helps (clean the bed,
 slower first layer, Z offset as a tip at the printer). Without a camera you get a hint to look at the printer.
 
-It is off by default: switch it on for your own prints under More → Appearance, or per print with the switch on the
+It is off by default: switch it on for your own prints under More → Help & notes, or per print with the switch on the
 printer page while the first layer is printing (this wins over the account setting). It only works for prints
 started through Plateful; on Klipper printers the G-code must report the layer number (Orca does).
 

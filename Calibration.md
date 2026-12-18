@@ -23,6 +23,7 @@ of its own for that slot. Nothing is written to the printer or to Spoolman.
 | Retraction speed (optional) | The same tower with the current length, the speed rises per mm up to the printer's limit | The height with the fewest strings |
 | Overhangs and bridges | Fins overhanging 30–70° (5° steps) and bridges of 10–50 mm, printed without supports | The last clean overhang, then the longest clean bridge |
 | Fit | Orca's tolerance test: six hexagon holes with 0–0.4 mm clearance per side, the pin printed in the loosest hole | The tightest hole the pin still goes into |
+| Shrinkage | A measuring cross 100 × 100 mm, 10 mm high, a notch marks X | Measure X, Y and optionally Z with a caliper and type the sizes in (each within 3 % of 100 mm); PLA and PETG rarely need it |
 | Max volumetric speed | A cylinder in spiral vase mode, the speed rises per mm | The first height where the wall turns matt or gets gaps; Plateful takes 15 % less |
 
 Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pressure advance about 20 min.
@@ -51,6 +52,11 @@ Rough times on a 0.4 mm nozzle: temperature about 55 min, flow about 30 min, pre
   the smart settings on the print page instead of the fixed 55° and 20 mm (see [[Printing]]).
 - Fit: no profile value. The clearance is kept per printer and material. On the print page, **Use for this model**
   sets it as hole compensation (`xy_hole_compensation`) for that model only; it is never applied automatically.
+- Shrinkage: `filament_shrink` (XY) and `filament_shrinkage_compensation_z` (Z), new value = old × measured / nominal
+  (90–110 %), only with **Apply**. Orca's command line does not apply these values itself, so Plateful scales the
+  model before slicing (XY by 100 / shrink, Z by 100 / Z compensation), only when all filaments of the print carry
+  the same values, as Orca does. Calibration tests are not scaled, and projects sliced with the file's own settings
+  are left as they are. Both values can be edited in own filament profiles.
 - The profile appears under [[Profiles]] and can be edited or deleted like any other.
 
 ## Printer support
