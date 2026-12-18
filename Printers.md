@@ -71,6 +71,25 @@ Tapping a printer card opens the printer page:
   video when you watch it; Bambu AVI files are converted to MP4. Cached videos are removed after 14 days without being
   watched. "To gallery" copies a video into the [timelapse gallery](#timelapse-gallery).
 
+## Maintenance
+
+The maintenance card on the printer page reminds you to clean the build plate (every 10 prints, or right after a
+print rated bad for adhesion, first layer or warping), check nozzle and wiper (200 h), rods and belts (300 h), and
+shows when the hotend was swapped (on the U1 with a hint to calibrate the tool offset at the printer). **Done** resets
+the counter. Admins change the intervals per printer (0 = off). The counters come from Plateful's print history only;
+nothing is read from the printer. When a print ends and a task is due, you get one notification (kind "Maintenance").
+
+## A look at the first layer
+
+When switched on, Plateful takes a camera frame once the printer starts layer 2 and sends "First layer done" to the
+account that started the print. The printer page shows a banner and a sheet with the frame next to three comparison
+pictures (too high / good / too low). "Looks bad" offers to cancel the print and lists what helps (clean the bed,
+slower first layer, Z offset as a tip at the printer). Without a camera you get a hint to look at the printer.
+
+It is off by default: switch it on for your own prints under More → Appearance, or per print with the switch on the
+printer page while the first layer is printing (this wins over the account setting). It only works for prints
+started through Plateful; on Klipper printers the G-code must report the layer number (Orca does).
+
 ## Timelapse gallery
 
 More → Timelapses shows the timelapses of all printers in one place, with preview, print name, printer, date and

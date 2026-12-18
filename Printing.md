@@ -74,6 +74,12 @@ material, TPU in the AMS, a material that needs an enclosure, damp filament (AMS
 small contact area or overhangs without supports. Where possible a button fixes it. The warnings never block the
 print. Settings have an ⓘ with a short explanation in plain words.
 
+"Don't show again" on a note hides it for your account. More → Appearance has a switch "Show notes before printing"
+and "Show hidden notes again". Real problems (for example a nozzle too soft for the material, or a spool that may run
+out) always show.
+
+For the chips Decor, Functional part, Quick test and Outdoors above the basic settings, see [[First Steps]].
+
 ## Layer preview
 
 "Preview" opens the layer view, and "Model | Layers" switches between the model and the layers. The slider (or −/+ and the arrow keys) shows the print

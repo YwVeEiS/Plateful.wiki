@@ -38,7 +38,7 @@ buttons).
 
 More → Notifications turns on push notifications per device: print finished, problem (also when "Print" didn't
 start on its own after slicing), pauses that didn't come from Plateful, and filament refills (a spool ran out and
-the printer takes the same filament from another slot by itself, see [[Printers]]; only an info), orders of the queue across printers that are ready to start, and print wishes (family mode, see [[Getting Started]]). Wish accounts only get
+the printer takes the same filament from another slot by itself, see [[Printers]]; only an info), orders of the queue across printers that are ready to start, maintenance that is due, "first layer done" (see [[Printers]]), and print wishes (family mode, see [[Getting Started]]). Wish accounts only get
 notifications about their own wishes. On iPhone and iPad they only work from the web app on the home screen, and only over HTTPS. The Mac app
 can't receive web push notifications.
 

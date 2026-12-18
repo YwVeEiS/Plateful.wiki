@@ -2,6 +2,7 @@
 
 **Using Plateful**
 - [[Getting Started]]
+- [[First Steps]]
 - [[Printers]]
 - [[Printing]]
 - [[Editing and Painting]]

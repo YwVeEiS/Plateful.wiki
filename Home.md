@@ -20,6 +20,7 @@ printers, their cameras and the queue.
 | [[Profiles]] | Your own filament and process profiles, import from Orca and Bambu Studio |
 | [[Calibration]] | Guided temperature, flow and pressure advance tests that save into a profile of their own |
 | [[Print Failed Help]] | Pick what went wrong from pictures, get one change for the next print |
+| [[First Steps]] | Learning path, models for learning, material guide, purpose templates |
 | [[Library and Import]] | Library, opening links, model search, MakerWorld, sharing |
 | [[Spools and Statistics]] | Spoolman, usage, cost, history |
 | [[Failure Detection and Notifications]] | Spaghetti detection, push, access keys, MCP |
