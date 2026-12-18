@@ -33,6 +33,11 @@ Plateful uploads the G-code into the folder `plateful` and starts it with Moonra
 temperatures, camera (from Moonraker's webcam list), jog controls, console, macros and timelapses work like on the U1.
 Tool mapping, RFID filament and the bed leveling and timelapse switches when printing are U1 features.
 
+**Filament lanes set by hand:** if your printer has a filament changer that Klipper doesn't report, an admin can set
+the number of lanes (0–16, empty = automatic) in the printer settings. Plateful then shows that many tools. Such a
+printer can't switch lanes, so filament n must sit in lane n: Plateful preselects it that way, the check before
+printing warns if it doesn't match (with a button that fixes it), and the start is refused otherwise.
+
 ## Adding a printer
 
 Admins only: Printers → Add printer. Plateful searches the network (SSDP, mDNS and a network scan). For the first printer the guided walkthrough is easier, see [Getting Started](Getting-Started#setting-up-the-first-printer). If a printer is not

@@ -37,6 +37,8 @@ it in. Plateful shows the title, image, author, license and the printable files.
 | Thingiverse | behind Cloudflare: Plateful shows the steps (see below) |
 | direct link | any internet address ending in .stl, .3mf, .obj or .zip |
 
+Titles and descriptions come in the language Plateful runs in, where the site offers it (otherwise English).
+
 ZIP packages: a single model continues directly. If there are several, you get a choice.
 
 ### Thingiverse step by step
@@ -61,7 +63,7 @@ and Thingiverse block server requests, so buttons open their search in the brows
 ## MakerWorld account
 
 More → Accounts: enter the token of your Bambu account. In the Android app you can sign in directly inside the app
-(not with Google). The token gives access to your whole Bambu account. Plateful never sends it to the browser. It
+(not with Google); the sign-in page opens in your device's language. The token gives access to your whole Bambu account. Plateful never sends it to the browser. It
 expires after a few months.
 
 ## From other apps
