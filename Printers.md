@@ -8,12 +8,19 @@
 | Other Klipper printers | Moonraker (port 7125) | pick the model and nozzle size |
 | Bambu Lab P1S | MQTT (8883) + FTPS (990) | LAN mode with developer mode, serial number and access code |
 | Bambu Lab X1C | like the P1S, camera via RTSPS (322) | additionally "LAN Mode Liveview" turned on at the printer |
+| Anycubic Kobra S1 / S1 Max (experimental) | LAN Mode: MQTT over TLS (9883), camera HTTP-FLV (18088) | LAN Mode turned on at the printer (Settings → Network → LAN Mode) |
 
 In cloud mode a Bambu printer rejects jobs from Plateful. The P1S only accepts a few MQTT connections at a time (see
 [[Troubleshooting]]).
 
 Tested with the Snapmaker U1, Bambu Lab P1S and X1C. Other Klipper printers and other Bambu LAN printers (A1, A1 mini,
 P1P, X1E) work with the same connection but are untested so far; reports are welcome.
+
+Anycubic support is new and experimental (test build 0.1.7-beta.1): built from the community-documented LAN Mode
+protocol, not yet tested on a real printer. It covers status, temperatures, camera, light, pause/resume/cancel,
+print start and the ACE Pro / ACE 2 slots. While LAN Mode is on, the printer disappears from the Anycubic cloud and
+app. Plateful brings its own Kobra S1 Max profile. Printers running Rinkhals can use Moonraker instead. Test guide:
+[anycubic-testing.md](https://github.com/YwVeEiS/Plateful/blob/develop/docs/anycubic-testing.md).
 
 ## Printer model and nozzle
 
