@@ -2,6 +2,15 @@
 
 Help for beginners: a learning path, models to learn from, a material guide and purpose templates.
 
+## Experienced mode
+
+More → Help & notes → **Experienced mode** (per account, off by default) hides the beginner help: the ⓘ
+explanations on settings, the purpose chips, the learning card on the printer page, the material guide line in the
+slot sheet, the learning group and tips in the test model picker, the tips of the pre-print check and the hint under
+the link import. Real warnings (nozzle too soft, wrong material in a slot, spool may run out, Orca's warnings),
+printer errors, maintenance, the first-layer check and next-print suggestions always show. All pages under More stay
+available.
+
 ## Learning path
 
 More → First steps and a card on the printer page show the next sensible step: add a printer, print a first model,

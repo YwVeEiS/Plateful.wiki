@@ -76,7 +76,7 @@ print. Settings have an ⓘ with a short explanation in plain words.
 
 "Don't show again" on a note hides it for your account. More → Help & notes has a switch "Show notes before printing"
 and "Show hidden notes again". Real problems (for example a nozzle too soft for the material, or a spool that may run
-out) always show.
+out) always show. Experienced mode (see [[First Steps]]) hides all tips at once.
 
 For the chips Decor, Functional part, Quick test and Outdoors above the basic settings, see [[First Steps]].
 
