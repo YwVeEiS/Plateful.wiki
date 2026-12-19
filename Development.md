@@ -98,9 +98,14 @@ Several features can be built in parallel without touching the same files:
 - **Database changes** go into a new file `backend/app/migrations/YYYYMMDD_<feature>.sql`. On start, after the
   built-in migrations, the backend runs these files in name order, each once in its own transaction (foreign keys
   off), and records them in `schema_migrations`. Never change a file that has already shipped.
-- **Texts** of a new area go into `frontend/src/lib/locales/de/<area>.js` and `en/<area>.js`. They are merged into
-  `de.js`/`en.js`; an area may add keys but never overwrite one. Each language is one chunk
-  (`messages-<lang>.js`); only the active language is loaded, German only when a key is missing.
+- **Texts** of a new area go into `frontend/src/lib/locales/de/<area>.js` and `en/<area>.js` (or
+  `<topic>/<area>.js`, e.g. `calib/retraction.js`), named after the topic, never numbered, with the same keys in
+  both languages. `de.js`/`en.js` only collect them (`import.meta.glob`) and are the language chunk; don't edit them.
+  An area may add keys but never reuse one of another area (`locales.test.js` checks this).
+- **Account settings** are defined once in `backend/app/settings_schema.py` (`UserSettings`: key, type, default).
+  `PUT /api/me/settings` rejects unknown keys and wrong types with 422. After a change run
+  `python -m app.settings_schema` (writes `frontend/src/lib/settings.schema.json`) and add the key to
+  `frontend/src/lib/settings.js`; tests on both sides compare them.
 - **Pages** are registered in `frontend/src/pages/routes.js` (path, component, props, role, optional entry under
   More). Each page is its own chunk: register it with `lazy(() => import('./Page.svelte'))`, never with a static
   import, or it ends up in the main bundle again. `App.svelte` and `More.svelte` read the register. Wish accounts (role `requester`) only open pages marked
