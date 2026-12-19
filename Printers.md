@@ -71,8 +71,12 @@ Plateful never shows the access code again.
 
 Tapping a printer card opens the printer page:
 
-- **Camera** live. The U1 sends a still image once per second, the P1S a JPEG stream and the X1C video via RTSPS. You
-  can add up to 6 extra cameras (MJPEG or snapshot URL) in the printer settings.
+- **Camera** live, up to 8 frames per second (3 on mobile data or with data saver on). The U1 and other Klipper
+  printers use their MJPEG stream (still images if there is none), the X1C and Anycubic send video, the P1S itself
+  only about one frame per second. If the picture stalls, a small badge shows and the app reconnects. You can add up
+  to 6 extra cameras (MJPEG or snapshot URL) in the printer settings.
+- **Toolchanger (U1):** the temperature row next to the camera shows only the nozzle of the active tool (number and
+  spool colour); the temperatures further down list every nozzle.
 - **Jog** controls are at the top of the right column. They are hidden during a print. Z moves a tenth of the step
   size. Home the axes first.
 - Light, temperatures (nozzles, bed, chamber), speed (Silent/Normal/Sport/Ludicrous, only while printing), fans, and

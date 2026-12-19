@@ -187,12 +187,13 @@ foreign host name (protection against DNS rebinding) and exits when the app exit
 
 ### Printers and cameras
 
-- Snapmaker U1: Moonraker. Upload to `gcodes/plateful/`, start with tool mapping (`MAP_TABLE`), still image from
+- Snapmaker U1: Moonraker. Upload to `gcodes/plateful/`, start with tool mapping (`MAP_TABLE`), MJPEG stream (or still image) from
   `/server/webcams/list`.
 - Bambu: MQTT 8883 and FTPS 990 with TLS. Camera on port 6000 (P1/A1, JPEG stream) or RTSPS 322 (X1C, ffmpeg turns it
   into JPEG frames).
 - The backend keeps at most one connection per camera and shares the frames with all viewers
-  (`backend/app/cameras.py`).
+  (`backend/app/cameras.py`). The relay caps the frame rate (default 8 fps, `?fps=` asks for less) and every viewer
+  only gets the newest frame. Card snapshots fetch a single image and open no stream.
 
 ### API conventions
 
