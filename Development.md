@@ -89,6 +89,11 @@ Several features can be built in parallel without touching the same files:
 - **Printer features** are asked for through `capabilities` (adapter + catalog, delivered with `/api/printers` and
   `/api/catalog`), not through the protocol or model id. New printer: see
   [adding-a-printer.md](https://github.com/YwVeEiS/Plateful/blob/develop/docs/adding-a-printer.md).
+  In the frontend, `lib/printer.js` turns them into plain yes/no rules for the printer pages; components never check
+  the protocol (only the credential fields do).
+- **Print page:** `PrintSetup.svelte` only lays out the sections in `components/printsetup/`. Its state lives in the
+  `PrintDraft` class (`lib/printsetup.svelte.js`), pure rules in `lib/printsetup.js` (unit-tested), sending in
+  `lib/printsetup-send.js`. New options go into the draft and one section, not into the page.
 
 - **Database changes** go into a new file `backend/app/migrations/YYYYMMDD_<feature>.sql`. On start, after the
   built-in migrations, the backend runs these files in name order, each once in its own transaction (foreign keys
