@@ -34,6 +34,14 @@ After a nozzle swap, change the model under the printer's settings (gear icon). 
 have tuned its profile, export the printer profile from Orca and import it under [[Profiles]]. It then shows up as a
 model at the top of the list.
 
+## Probing only the print area
+
+On Klipper printers whose start G-code runs `BED_MESH_CALIBRATE` (such as the Snapmaker U1), Plateful limits the bed
+mesh to the first layer's area: its bounding box (skirt, brim and prime tower included) plus 5 mm, at least 30 mm per
+axis, kept 10 mm inside the bed, with about one probe point per 25 mm (3 to 11). A small part probes in seconds
+instead of the full 11 × 11 grid. Turn it off with **Only probe the print area** in the printer's settings; it applies
+to prints sliced afterwards. Bambu printers already probe only the first layer's area on their own.
+
 ## Other Klipper printers
 
 Plateful uploads the G-code into the folder `plateful` and starts it with Moonraker's normal print start, so your
