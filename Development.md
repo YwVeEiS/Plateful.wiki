@@ -225,7 +225,9 @@ in the file name. `_Sidebar.md` is the navigation.
   in WAL mode. The layer preview is stored as `layers.bin.gz` in the slice folder and sent as is.
 - **Requests:** one ASGI middleware (`main.Gate`) looks up the session once and keeps it in `request.state.user`;
   `current_user` and `get_db` reuse it. The live channel sends to all clients at once with 2 s per client and drops
-  slow ones (the web app reconnects).
+  slow ones; a dropped connection ends at its next ping or heartbeat. The web app (`lib/liveconn.js`) pings every
+  15 s, opens a new socket after 35 s of silence or on the browser's `online` event, and reloads printers and jobs
+  after reconnecting, so a half-open socket after a Wi-Fi drop recovers by itself.
 - **Klipper/U1 status** comes over the Moonraker WebSocket (`printer.objects.subscribe`); HTTP polling only takes
   over while the socket is down (retried with backoff, 5 s to 5 min). Commands to the printer stay on HTTP.
 - **Uploads** are streamed straight into the target file, the SHA-256 is computed in the same pass. STL models are
