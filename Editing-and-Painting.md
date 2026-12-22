@@ -80,6 +80,14 @@ Edit → Parts:
 - **Negative part** (red): is cut out.
 - **Text:** raised (nice in a second filament) or engraved.
 - **Height ranges:** a different layer height, infill or filament only between two heights.
+- **Reinforce holes:** one button finds round holes of 2–25 mm (vertical and horizontal, through or blind, teardrops
+  and hex nut traps included) and puts a modifier ring around each: 6 walls and 100 % infill, ring width half the
+  diameter (3–6 mm). Good for screws and heat-set inserts. The rings are normal modifiers you can change or remove;
+  pressing again adds no duplicates.
+- **Layer height → Adapt layer height:** fine layers on flat slopes and curves, coarse ones on steep walls (like Orca's
+  "Adaptive" plus "Smooth"). A slider goes from quality to speed; a chart shows the layer height over the object's
+  height and the layer count. Height ranges with their own layer height keep it. With a prime tower all objects share
+  one profile. "Reset" turns it off.
 
 ## Painting
 
