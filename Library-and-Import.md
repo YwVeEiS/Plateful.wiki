@@ -35,6 +35,8 @@ it in. Plateful shows the title, image, author, license and the printable files.
 | Printables | no sign-in needed (STL, 3MF, OBJ, ZIP) |
 | MakerWorld | model data without sign-in; downloading the 3MF needs the token of your own Bambu account (More → Accounts). Without a token: "Open on MakerWorld", download in the browser and drop the file |
 | Thingiverse | behind Cloudflare: Plateful shows the steps (see below) |
+| Snapmaker Space | title, image, author and license; downloads need a signed-in browser, so Plateful shows the steps like for Thingiverse |
+| MakerOnline | title and image; downloads need sign-in and a captcha, so Plateful shows the steps |
 | direct link | any internet address ending in .stl, .3mf, .obj or .zip |
 
 Titles and descriptions come in the language Plateful runs in, where the site offers it (otherwise English).
@@ -57,8 +59,9 @@ Addresses on your home network and on the server itself are blocked for download
 
 ## Model search
 
-A search term instead of a link opens "Search models" (Printables, sorted by best match, popular or new). MakerWorld
-and Thingiverse block server requests, so buttons open their search in the browser.
+A search term instead of a link opens "Search models" (Printables, sorted by best match, popular or new). MakerWorld,
+Thingiverse, Snapmaker Space and MakerOnline block server requests, so buttons under "Search on other sites" open their
+search in the browser.
 
 ## MakerWorld account
 
@@ -68,9 +71,10 @@ expires after a few months.
 
 ## From other apps
 
-- **Mac app:** the buttons "Open in Bambu Studio" (MakerWorld), "PrusaSlicer" (Printables) and `orcaslicer://` links
-  open Plateful. Turn this on or off in the menu **Plateful → Slicer Buttons Open Plateful**. The app must be in
+- **Mac app:** the buttons "Open in Bambu Studio" (MakerWorld), "PrusaSlicer" (Printables), `orcaslicer://` links and
+  "Open in Snapmaker Orca" (Snapmaker Space, signed in) open Plateful. Turn this on or off in the menu **Plateful → Slicer Buttons Open Plateful**. The app must be in
   `/Applications` for this.
-- **Android app:** share links and files (3MF, STL, OBJ, ZIP) from other apps to Plateful. A ZIP with several models opens
+- **Android app:** share links and files (3MF, STL, OBJ, ZIP) from other apps to Plateful. "Open in Snapmaker Orca"
+  on Snapmaker Space (desktop site in Chrome) also opens Plateful. A ZIP with several models opens
   under "Print" instead (drop zone → pick the ZIP).
 - **Web app:** when installed as a PWA, Plateful is a share target for links.
